@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 42 332 332" width="64" height="64">
+  <defs>
+    <mask id="h_sm_color_losange" maskUnits="userSpaceOnUse" x="90" y="42" width="332" height="332">
+      <rect x="90" y="42" width="332" height="332" fill="#FFFFFF" />
+      <polygon points="256,56 278,94 256,84 234,94" fill="#000000" stroke="#000000" stroke-width="14" stroke-linejoin="round" />
+      <path d="M210 274 C154 272 116 242 118 190 C130 220 158 238 198 248 Z" fill="#000000" stroke="#000000" stroke-width="14" stroke-linejoin="round" />
+      <path d="M302 274 C358 272 396 242 394 190 C382 220 354 238 314 248 Z" fill="#000000" stroke="#000000" stroke-width="14" stroke-linejoin="round" />
+      <path d="M256 124 L288 138 L336 118 L346 164 L320 188 L332 230 L300 276 L280 304 Q256 318 232 304 L212 276 L180 230 L192 188 L166 164 L176 118 L224 138 Z" fill="#000000" stroke="#000000" stroke-width="14" stroke-linejoin="round" />
+    </mask>
+    <mask id="h_sm_color_tusks" maskUnits="userSpaceOnUse" x="90" y="42" width="332" height="332">
+      <rect x="90" y="42" width="332" height="332" fill="#FFFFFF" />
+      <path d="M256 124 L288 138 L336 118 L346 164 L320 188 L332 230 L300 276 L280 304 Q256 318 232 304 L212 276 L180 230 L192 188 L166 164 L176 118 L224 138 Z" fill="#000000" stroke="#000000" stroke-width="14" stroke-linejoin="round" />
+    </mask>
+    <mask id="h_sm_color_hure" maskUnits="userSpaceOnUse" x="90" y="42" width="332" height="332">
+      <rect x="90" y="42" width="332" height="332" fill="#FFFFFF" />
+      <polygon points="186,138 208,150 188,168" fill="#000000" />
+      <polygon points="326,138 304,150 324,168" fill="#000000" />
+      <path d="M256 144 L256 178" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" />
+      
+      <polygon points="202,196 228,208 210,218" fill="#000000" />
+      <polygon points="310,196 284,208 302,218" fill="#000000" />
+      <path d="M224 268 Q256 256 288 268" fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+      <ellipse cx="244" cy="288" rx="6" ry="8" fill="#000000" />
+      <ellipse cx="268" cy="288" rx="6" ry="8" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#h_sm_color_losange)">
+    <rect x="160" y="118" width="192" height="192" rx="28" transform="rotate(45 256 214)" fill="#FF5500" fill-opacity="0.13" stroke="#FF5500" stroke-width="22" />
+  </g>
+  <polygon points="256,56 278,94 256,84 234,94" fill="#FF5500" />
+  <g mask="url(#h_sm_color_tusks)">
+    <path d="M210 274 C154 272 116 242 118 190 C130 220 158 238 198 248 Z" fill="#1F5E3B" />
+    <path d="M302 274 C358 272 396 242 394 190 C382 220 354 238 314 248 Z" fill="#1F5E3B" />
+  </g>
+  <path mask="url(#h_sm_color_hure)" d="M256 124 L288 138 L336 118 L346 164 L320 188 L332 230 L300 276 L280 304 Q256 318 232 304 L212 276 L180 230 L192 188 L166 164 L176 118 L224 138 Z" fill="#1F5E3B" />
+</svg>

@@ -1,33 +1,128 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 
 // ============================================================================
-// 1. BRAND LOGO & SELF-CONTAINED VECTOR ICONS
+// 1. BRAND LOGO (HALAOU! M1-A — CHARTE 1.0.0) & SELF-CONTAINED VECTOR ICONS
 // ============================================================================
+let _halaouLogoUidCounter = 0;
+
 function TayautStagLogo({ size = 36 }) {
+  const uidRef = useRef(null);
+  if (uidRef.current === null) {
+    _halaouLogoUidCounter += 1;
+    uidRef.current = `hm1a_${_halaouLogoUidCounter}`;
+  }
+  const uid = uidRef.current;
+  const isSmall = size <= 32;
+
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className="shrink-0">
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="#1F5E3B" stroke="#2E7D52" strokeWidth="2.5" />
-      <path
-        d="M27 50C22 44 15 36 15 24C15 19 17 14 20 10M15 27C11 25 9 21 9 16M18 36C13 35 10 32 9 28M22 43C18 43 15 41 13 38M16 19L22 22"
-        stroke="#FFFFFF"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M37 50C42 44 49 36 49 24C49 19 47 14 44 10M49 27C53 25 55 21 55 16M46 36C51 35 54 32 55 28M42 43C46 43 49 41 51 38M48 19L42 22"
-        stroke="#FFFFFF"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="32" cy="29" r="9.5" stroke="#FF5500" strokeWidth="2.8" />
-      <line x1="32" y1="16" x2="32" y2="21" stroke="#FF5500" strokeWidth="2.8" strokeLinecap="round" />
-      <line x1="32" y1="37" x2="32" y2="42" stroke="#FF5500" strokeWidth="2.8" strokeLinecap="round" />
-      <line x1="19" y1="29" x2="24" y2="29" stroke="#FF5500" strokeWidth="2.8" strokeLinecap="round" />
-      <line x1="40" y1="29" x2="45" y2="29" stroke="#FF5500" strokeWidth="2.8" strokeLinecap="round" />
-      <polygon points="36.5,24.5 33.8,31.2 27.5,33.5 30.2,26.8" fill="#FF5500" />
-      <circle cx="32" cy="29" r="1.6" fill="#FFFFFF" />
+    <svg width={size} height={size} viewBox="0 0 512 512" fill="none" className="shrink-0" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${uid}_bg`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#246A43" />
+          <stop offset="100%" stopColor="#16422A" />
+        </linearGradient>
+        <mask id={`${uid}_los`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <rect x="0" y="0" width="512" height="512" fill="#FFFFFF" />
+          <polygon
+            points="256,56 278,94 256,84 234,94"
+            fill="#000000"
+            stroke="#000000"
+            strokeWidth="14"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M210 274 C154 272 116 242 118 190 C130 220 158 238 198 248 Z"
+            fill="#000000"
+            stroke="#000000"
+            strokeWidth="14"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M302 274 C358 272 396 242 394 190 C382 220 354 238 314 248 Z"
+            fill="#000000"
+            stroke="#000000"
+            strokeWidth="14"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M256 124 L288 138 L336 118 L346 164 L320 188 L332 230 L300 276 L280 304 Q256 318 232 304 L212 276 L180 230 L192 188 L166 164 L176 118 L224 138 Z"
+            fill="#000000"
+            stroke="#000000"
+            strokeWidth="14"
+            strokeLinejoin="round"
+          />
+        </mask>
+        <mask id={`${uid}_tusk`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <rect x="0" y="0" width="512" height="512" fill="#FFFFFF" />
+          <path
+            d="M256 124 L288 138 L336 118 L346 164 L320 188 L332 230 L300 276 L280 304 Q256 318 232 304 L212 276 L180 230 L192 188 L166 164 L176 118 L224 138 Z"
+            fill="#000000"
+            stroke="#000000"
+            strokeWidth="14"
+            strokeLinejoin="round"
+          />
+        </mask>
+        <mask id={`${uid}_hure`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <rect x="0" y="0" width="512" height="512" fill="#FFFFFF" />
+          <polygon points="186,138 208,150 188,168" fill="#000000" />
+          <polygon points="326,138 304,150 324,168" fill="#000000" />
+          <path
+            d="M256 144 L256 178"
+            fill="none"
+            stroke="#000000"
+            strokeWidth={isSmall ? '11' : '8'}
+            strokeLinecap="round"
+          />
+          {!isSmall && (
+            <path
+              d="M236 196 L232 246 M276 196 L280 246"
+              fill="none"
+              stroke="#000000"
+              strokeWidth="6.5"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+          )}
+          <polygon points="202,196 228,208 210,218" fill="#000000" />
+          <polygon points="310,196 284,208 302,218" fill="#000000" />
+          <path
+            d="M224 268 Q256 256 288 268"
+            fill="none"
+            stroke="#000000"
+            strokeWidth={isSmall ? '10' : '8'}
+            strokeLinecap="round"
+          />
+          <ellipse cx="244" cy="288" rx="6" ry="8" fill="#000000" />
+          <ellipse cx="268" cy="288" rx="6" ry="8" fill="#000000" />
+        </mask>
+      </defs>
+      <rect x="16" y="16" width="480" height="480" rx="108" ry="108" fill={`url(#${uid}_bg)`} stroke="#2E7D52" strokeWidth="14" />
+      <g transform="translate(256, 256) scale(1.22) translate(-256, -208)">
+        <g mask={`url(#${uid}_los)`}>
+          <rect
+            x="160"
+            y="118"
+            width="192"
+            height="192"
+            rx="28"
+            transform="rotate(45 256 214)"
+            fill="#FF5500"
+            fillOpacity="0.14"
+            stroke="#FF5500"
+            strokeWidth={isSmall ? '22' : '18'}
+          />
+        </g>
+        <polygon points="256,56 278,94 256,84 234,94" fill="#FF5500" />
+        <g mask={`url(#${uid}_tusk)`}>
+          <path d="M210 274 C154 272 116 242 118 190 C130 220 158 238 198 248 Z" fill="#FFFFFF" />
+          <path d="M302 274 C358 272 396 242 394 190 C382 220 354 238 314 248 Z" fill="#FFFFFF" />
+        </g>
+        <path
+          mask={`url(#${uid}_hure)`}
+          d="M256 124 L288 138 L336 118 L346 164 L320 188 L332 230 L300 276 L280 304 Q256 318 232 304 L212 276 L180 230 L192 188 L166 164 L176 118 L224 138 Z"
+          fill="#FFFFFF"
+        />
+      </g>
     </svg>
   );
 }
@@ -295,10 +390,12 @@ const GROUND_CLUES_LIST = [
 ];
 
 const POI_CATEGORIES = [
-  { id: 'VEHICULE', label: 'Parking / 4x4', icon: '🛻', suggestions: ['Parking D42', 'Mon Hilux', 'Remorque gibier'] },
+  { id: 'VEHICULE', label: 'Parking / 4x4', icon: '🛻', suggestions: ['Parking D42', 'Mon 4x4', 'Remorque gibier'] },
   { id: 'RDV', label: 'RDV / Cabane', icon: '📯', suggestions: ['Rond du matin', 'Cabane de chasse', 'Remorque'] },
   { id: 'MIRADOR', label: 'Mirador', icon: '🪜', suggestions: ['Mirador Chêne', 'Mirador Sud'] },
-  { id: 'DANGER', label: 'Danger / Route', icon: '⚠️', suggestions: ['Route D42', 'Ligne THT', 'Sentier GR'] },
+  { id: 'DANGER', label: 'Danger / Route', icon: '⚠️', suggestions: ['Route D42', 'Promeneurs / GR', 'Maison / Bâtiment'] },
+  { id: 'INDICE', label: 'Coulée / Indice', icon: '🐾', suggestions: ['Coulée sanglier', 'Sang / Pied frais', 'Roncier / Remise'] },
+  { id: 'REPERE_DIST', label: 'Repère distance', icon: '🪵', suggestions: ['Arbre repère 50 m', 'Souche limite 30°', 'Layon 100 m'] },
   { id: 'EAU', label: 'Point d’eau', icon: '💧', suggestions: ['Point d’eau / Ruisseau', 'Souille'] },
 ];
 
@@ -382,9 +479,9 @@ const INITIAL_BEATERS = [
 ];
 
 const INITIAL_POIS = [
-  { id: 'poi-1', categoryId: 'RDV', label: 'Cabane & Rond du Matin', notes: 'Émargement papier 8h00.', owner: 'Henri (Chef)', isOfficialChefPin: true, x: 240, y: 840 },
-  { id: 'poi-2', categoryId: 'VEHICULE', label: 'Parking Principal D42', notes: 'Stationnement remorques.', owner: 'Henri (Chef)', isOfficialChefPin: true, x: 560, y: 875 },
-  { id: 'poi-3', categoryId: 'DANGER', label: 'Route D42', notes: 'Limite Sud de sécurité.', owner: 'Henri (Chef)', isOfficialChefPin: true, x: 845, y: 855 },
+  { id: 'poi-1', categoryId: 'RDV', label: 'Cabane & Rond du Matin', notes: 'Émargement papier 8h00.', owner: 'Henri (Chef)', isOfficialChefPin: true, visibility: 'SHARED', validationStatus: 'APPROVED', x: 240, y: 840 },
+  { id: 'poi-2', categoryId: 'VEHICULE', label: 'Parking Principal D42', notes: 'Stationnement remorques.', owner: 'Henri (Chef)', isOfficialChefPin: true, visibility: 'SHARED', validationStatus: 'APPROVED', x: 520, y: 875 },
+  { id: 'poi-3', categoryId: 'DANGER', label: 'Route D42', notes: 'Limite Sud de sécurité — ne pas tirer vers la chaussée.', owner: 'Henri (Chef)', isOfficialChefPin: true, visibility: 'SHARED', validationStatus: 'APPROVED', x: 735, y: 870 },
 ];
 
 const INITIAL_SHOTS = [
@@ -623,6 +720,32 @@ function computePostSafety30Sectors(post, allPosts, enceintePts) {
   };
 }
 
+function computePostDangerSectors(post, allPois, maxMeters = 300) {
+  if (!post || !allPois || allPois.length === 0) return [];
+  const halfAngle = 18;
+  return allPois
+    .filter((poi) => poi && poi.categoryId === 'DANGER')
+    .map((poi) => {
+      const dx = poi.x - post.x;
+      const dy = poi.y - post.y;
+      const distMeters = Math.max(10, Math.round(Math.hypot(dx, dy) * 0.55));
+      const bearing = Math.round(((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360);
+      return {
+        id: poi.id,
+        label: poi.label,
+        notes: poi.notes || '',
+        distMeters,
+        bearing,
+        cardinal: getCardinal(bearing),
+        halfAngle,
+        startAz: (bearing - halfAngle + 360) % 360,
+        endAz: (bearing + halfAngle) % 360,
+      };
+    })
+    .filter((d) => d.distMeters <= maxMeters)
+    .sort((a, b) => a.distMeters - b.distMeters);
+}
+
 function computePolygonMetrics(pts) {
   if (!pts || pts.length === 0) return { hectares: 0, perimeterKm: 0, bbox: null };
   if (pts.length === 1) return { hectares: 0, perimeterKm: 0, bbox: null };
@@ -752,20 +875,32 @@ function computeEstimatedIgnMb(hectares, postsCount, layers = {}) {
   return { vitalMb, completeMb };
 }
 
-function isAzimuthInsideRed30(azimuthDeg, sectors, shootingRule = 'OUTSIDE_ONLY') {
-  if (!sectors) return { inRed: false, reason: '' };
+function isAzimuthInsideRed30(azimuthDeg, sectors, shootingRule = 'OUTSIDE_ONLY', dangerSectors = []) {
+  if (Array.isArray(dangerSectors) && dangerSectors.length > 0) {
+    const hitDanger = dangerSectors.find(
+      (d) => Math.abs(signedAngleDiffDeg(azimuthDeg, d.bearing)) <= (d.halfAngle || 18)
+    );
+    if (hitDanger) {
+      return {
+        inRed: true,
+        kind: 'DANGER',
+        reason: `⛔ AXE DANGER SIGNALÉ : ${hitDanger.label} (${hitDanger.distMeters} m) !`,
+      };
+    }
+  }
+  if (!sectors) return { inRed: false, kind: null, reason: '' };
   const diffCcw = Math.abs(signedAngleDiffDeg(azimuthDeg, sectors.ccwLineAz));
   const diffCw = Math.abs(signedAngleDiffDeg(azimuthDeg, sectors.cwLineAz));
   if (diffCcw <= 30 || diffCw <= 30) {
-    return { inRed: true, reason: 'Attention : angle dans les 30° de sécurité voisin !' };
+    return { inRed: true, kind: 'NEIGHBOR_30', reason: '⛔ Angle dans les 30° de sécurité voisin !' };
   }
   if (shootingRule === 'OUTSIDE_ONLY') {
     const diffOut = Math.abs(signedAngleDiffDeg(azimuthDeg, sectors.outwardAz));
     if (diffOut > 95) {
-      return { inRed: true, reason: 'Attention : tir orienté vers l’intérieur de la traque (interdit par la consigne) !' };
+      return { inRed: true, kind: 'TRAQUE', reason: '⛔ Tir orienté vers l’intérieur de la traque (interdit par la consigne) !' };
     }
   }
-  return { inRed: false, reason: '' };
+  return { inRed: false, kind: null, reason: '' };
 }
 
 // ============================================================================
@@ -840,8 +975,8 @@ export default function App() {
   const [wizardEnceinteHistory, setWizardEnceinteHistory] = useState([]);
   const [selectedWizardVertexIdx, setSelectedWizardVertexIdx] = useState(null);
   const [wizardIgnLayers, setWizardIgnLayers] = useState({ ignTopo: true, ignOrtho: true, parcellesOnf: true, cadastre: true, p2pArchive: true });
-  const [wizardStep2MapBg, setWizardStep2MapBg] = useState('SAT'); // 'SAT' default on Step 2 | 'TOPO'
-  const [wizShowOnf, setWizShowOnf] = useState(true);
+  const [wizardStep2MapBg, setWizardStep2MapBg] = useState('TOPO'); // 'TOPO' (Plan IGN) default on creation | 'SAT'
+  const [wizShowOnf, setWizShowOnf] = useState(false);
   const [wizShowCadastre, setWizShowCadastre] = useState(false);
   const [wizardHideTallyDraft, setWizardHideTallyDraft] = useState(false);
   const [wizardReserveWoundedDraft, setWizardReserveWoundedDraft] = useState(true);
@@ -899,6 +1034,8 @@ export default function App() {
   const [proxyPhotoAccordionOpen, setProxyPhotoAccordionOpen] = useState(false);
   const [lastSavedProxyPost, setLastSavedProxyPost] = useState(null);
   const [coneFineAdjustOpen, setConeFineAdjustOpen] = useState(false);
+  const [shotCustomSpeciesOpen, setShotCustomSpeciesOpen] = useState(false);
+  const [shotCustomSpeciesInput, setShotCustomSpeciesInput] = useState('');
   const [wizardStep3UndoStack, setWizardStep3UndoStack] = useState([]);
   const [pendingCloudOutboxCount, setPendingCloudOutboxCount] = useState(0);
   const [simRealSensors, setSimRealSensors] = useState(false);
@@ -973,6 +1110,18 @@ export default function App() {
   const [selectedShotId, setSelectedShotId] = useState(null);
   const [selectedPostId, setSelectedPostId] = useState(null);
   const [selectedPoiId, setSelectedPoiId] = useState(null);
+  const tacticalSvgRef = useRef(null);
+  const [isPlacingMapPin, setIsPlacingMapPin] = useState(false);
+  const [addPinModalOpen, setAddPinModalOpen] = useState(false);
+  const [newPinCoordsMode, setNewPinCoordsMode] = useState('MAP_POINT'); // 'MAP_POINT' | 'MY_GPS'
+  const [newPinMapCoords, setNewPinMapCoords] = useState({ x: 610, y: 810 });
+  const [newPinScope, setNewPinScope] = useState('PERSONAL'); // 'PERSONAL' | 'SHARED'
+  const [newPinCategory, setNewPinCategory] = useState('INDICE');
+  const [newPinLabel, setNewPinLabel] = useState('');
+  const [newPinNotes, setNewPinNotes] = useState('');
+  const [angleCheckCameraOpen, setAngleCheckCameraOpen] = useState(false);
+  const [angleCheckAzimuth, setAngleCheckAzimuth] = useState(180);
+  const angleCheckDragRef = useRef(null);
 
   // Shot Declaration Modal State (+ TIR)
   const [shotWizardOpen, setShotWizardOpen] = useState(false);
@@ -1036,8 +1185,10 @@ export default function App() {
     textAmber: isDark ? 'text-amber-400' : 'text-amber-800',
     textSky: isDark ? 'text-sky-400' : 'text-sky-800',
     textRed: isDark ? 'text-red-400' : 'text-red-700',
-    primaryBtn:
-      'bg-[#FF5500] hover:bg-[#FF6214] text-white font-black rounded-full border-2 border-white/95 ring-2 ring-[#FF5500] shadow-lg shadow-[#FF5500]/30 active:scale-95 transition-all',
+    textAccent: isDark ? 'text-[#FF8A4C]' : 'text-[#9A3412]',
+    primaryBtn: isDark
+      ? 'bg-[#FF5500] hover:bg-[#FF6214] text-[#0B120E] font-black rounded-full border-2 border-white/95 ring-2 ring-[#FF5500] shadow-lg shadow-[#FF5500]/30 active:scale-95 transition-all'
+      : 'bg-[#FF5500] hover:bg-[#FF6214] text-[#0B120E] font-black rounded-full border-2 border-[#0B120E] ring-2 ring-[#FF5500]/60 shadow-lg shadow-[#FF5500]/25 active:scale-95 transition-all',
     secondaryGreenBtn:
       'bg-[#1F5E3B] hover:bg-[#277248] text-white font-black rounded-full border-2 border-white/85 ring-2 ring-[#1F5E3B] shadow-md active:scale-95 transition-all',
   };
@@ -1199,19 +1350,125 @@ export default function App() {
     return result;
   }, [posts, myPostObj, enceintePoints, postStakeRecalibratedCount]);
 
+  const myLeaderLineForPins = useMemo(
+    () =>
+      huntLines.find(
+        (l) => l.leaderPost === sessionInfo.postNumber || l.id === myPostObj?.lineId
+      ) || huntLines[0],
+    [huntLines, sessionInfo.postNumber, myPostObj]
+  );
+
+  const visiblePois = useMemo(
+    () =>
+      pois.filter((poi) => {
+        if (poi.visibility === 'PERSONAL') return poi.createdByMe !== false;
+        if (poi.validationStatus === 'PENDING') {
+          if (poi.createdByMe || isFullChef) return true;
+          if (simRole === 'CHEF_LIGNE' && (!poi.lineId || poi.lineId === myLeaderLineForPins?.id)) return true;
+          return false;
+        }
+        return true;
+      }),
+    [pois, isFullChef, simRole, myLeaderLineForPins]
+  );
+
+  const pendingSharedPois = useMemo(
+    () =>
+      pois.filter(
+        (poi) =>
+          poi.visibility === 'SHARED' &&
+          poi.validationStatus === 'PENDING' &&
+          (isFullChef || (simRole === 'CHEF_LIGNE' && (!poi.lineId || poi.lineId === myLeaderLineForPins?.id)))
+      ),
+    [pois, isFullChef, simRole, myLeaderLineForPins]
+  );
+
+  const openAddPinModal = (presetCoords = null) => {
+    setNewPinScope(isFullChef || simRole === 'CHEF_LIGNE' ? 'SHARED' : 'PERSONAL');
+    setNewPinCategory('INDICE');
+    setNewPinLabel('');
+    setNewPinNotes('');
+    setNewPinCoordsMode(presetCoords ? 'MAP_POINT' : 'MY_GPS');
+    setNewPinMapCoords(
+      presetCoords || {
+        x: Math.min(980, Math.max(220, (myPostObj?.x || 575) + 28)),
+        y: Math.min(890, Math.max(180, (myPostObj?.y || 750) + 46)),
+      }
+    );
+    setAddPinModalOpen(true);
+  };
+
+  const submitNewMapPin = () => {
+    const cat = POI_CATEGORIES.find((c) => c.id === newPinCategory) || POI_CATEGORIES[0];
+    const coords =
+      newPinCoordsMode === 'MY_GPS'
+        ? simRole === 'RABATTEUR' && beaters[0]
+          ? { x: beaters[0].x, y: beaters[0].y }
+          : { x: (myPostObj?.x || 575) + 18, y: (myPostObj?.y || 750) + 18 }
+        : newPinMapCoords;
+    const isPersonal = newPinScope === 'PERSONAL';
+    const canPublishImmediately = isFullChef || simRole === 'CHEF_LIGNE';
+    const cleanLabel = newPinLabel.trim() || cat.suggestions?.[0] || cat.label;
+    const newId = `poi-${Date.now()}`;
+    const newPin = {
+      id: newId,
+      categoryId: cat.id,
+      label: cleanLabel,
+      notes: newPinNotes.trim(),
+      owner: `${sessionInfo.hunterName || 'Moi'}${isPersonal ? ' (Perso)' : ''}`,
+      createdByMe: true,
+      lineId: myPostObj?.lineId || null,
+      visibility: isPersonal ? 'PERSONAL' : 'SHARED',
+      validationStatus: isPersonal || canPublishImmediately ? 'APPROVED' : 'PENDING',
+      isOfficialChefPin: !isPersonal && canPublishImmediately,
+      x: coords.x,
+      y: coords.y,
+    };
+    setPois((prev) => [...prev, newPin]);
+    setAddPinModalOpen(false);
+    setIsPlacingMapPin(false);
+    setSelectedShotId(null);
+    setSelectedPostId(null);
+    setSelectedPoiId(newId);
+    if (isPersonal) {
+      showToast(`🔒 Repère personnel « ${cleanLabel} » enregistré sur ce téléphone uniquement.`);
+    } else if (canPublishImmediately) {
+      showToast(`✓ Repère partagé « ${cleanLabel} » publié sur la carte de la battue !`);
+    } else {
+      showToast(`⏳ Repère « ${cleanLabel} » proposé au Chef de ligne / Chef de chasse.`);
+    }
+  };
+
+  const approveSharedPoi = (poiId) => {
+    setPois((prev) =>
+      prev.map((poi) =>
+        poi.id === poiId
+          ? { ...poi, visibility: 'SHARED', validationStatus: 'APPROVED', isOfficialChefPin: true }
+          : poi
+      )
+    );
+    showToast('✓ Repère validé et partagé à toute la battue !');
+  };
+
+  const rejectOrDeletePoi = (poiId, isPending = false) => {
+    setPois((prev) => prev.filter((poi) => poi.id !== poiId));
+    if (selectedPoiId === poiId) setSelectedPoiId(null);
+    showToast(isPending ? '✕ Repère proposé écarté.' : '🗑️ Repère supprimé.');
+  };
+
   const nearbyDangerPois = useMemo(() => {
     const origin = simRole === 'RABATTEUR' && beaters[0] ? { x: beaters[0].x, y: beaters[0].y } : myPostObj;
-    return pois
+    return visiblePois
       .filter((poi) => poi.categoryId === 'DANGER')
       .map((poi) => {
         const dx = poi.x - origin.x;
         const dy = poi.y - origin.y;
         const distMeters = Math.max(10, Math.round(Math.hypot(dx, dy) * 0.55));
         const bearing = Math.round(((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360);
-        return { ...poi, distMeters, bearing, cardinal: getCardinal(bearing) };
+        return { ...poi, distMeters, bearing, cardinal: getCardinal(bearing), inConeRange: distMeters <= 300 };
       })
       .sort((a, b) => a.distMeters - b.distMeters);
-  }, [pois, myPostObj, simRole, beaters]);
+  }, [visiblePois, myPostObj, simRole, beaters]);
 
   const dynamicScaleBar = useMemo(() => {
     if (mapZoom >= 2.0) return { label: '25 m', widthPx: 46 };
@@ -1549,9 +1806,11 @@ export default function App() {
     setDraftNotes(shot.notes || '');
     setConeMapExpanded(false);
     setCapturedImpactAzimuth(shot.shotAzimuth);
-    setCapturedFlightAzimuth(shot.initialOutcome === 'MORT_A_VUE' ? null : (shot.flightAzimuth ?? 275));
+    setCapturedFlightAzimuth(shot.initialOutcome === 'BLESSE' ? (shot.flightAzimuth ?? 275) : null);
     setConeAdjustZoom(editMeters >= 100 ? 0.8 : 1.05);
     setConeAdjustPan({ x: 0, y: 0 });
+    setShotCustomSpeciesOpen(false);
+    setShotCustomSpeciesInput('');
     setWizardStage('CONE_ADJUST');
     setShotWizardOpen(true);
   };
@@ -1569,7 +1828,7 @@ export default function App() {
 
   const saveDeclaredShot = () => {
     const distLabel = draftDistanceMeters >= 150 ? '150m+' : `${draftDistanceMeters}m`;
-    const effectiveFlightAz = draftOutcome === 'MORT_A_VUE' ? null : capturedFlightAzimuth;
+    const effectiveFlightAz = draftOutcome === 'BLESSE' ? capturedFlightAzimuth : null;
     if (editingShotId) {
       setShots((prev) =>
         prev.map((s) =>
@@ -1848,7 +2107,7 @@ export default function App() {
 
   const selectedShot = shots.find((s) => s.id === selectedShotId && !s.archived) || null;
   const selectedPost = posts.find((p) => p.id === selectedPostId) || null;
-  const selectedPoi = pois.find((p) => p.id === selectedPoiId) || null;
+  const selectedPoi = visiblePois.find((p) => p.id === selectedPoiId) || null;
   const bloodDogShot = shots.find((s) => s.id === bloodDogSheetShotId) || null;
   const wizardPolygonMetrics = useMemo(() => computePolygonMetrics(wizardEnceintePoints), [wizardEnceintePoints]);
 
@@ -1863,7 +2122,7 @@ export default function App() {
             <button
               onClick={() => setAppScreen('HOME')}
               className={`px-2 py-1 rounded-full text-[11px] font-black border ${
-                appScreen === 'HOME' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                appScreen === 'HOME' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
               }`}
               title="Écran de départ à 0 (Créer / Rejoindre / Mes chasses)"
             >
@@ -1875,7 +2134,7 @@ export default function App() {
                 setAppScreen('JOIN');
               }}
               className={`px-2 py-1 rounded-full text-[11px] font-black border ${
-                appScreen === 'JOIN' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                appScreen === 'JOIN' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
               }`}
             >
               📜 Entrée
@@ -1887,7 +2146,7 @@ export default function App() {
                 setAppScreen('CREATE');
               }}
               className={`px-2 py-1 rounded-full text-[11px] font-black border ${
-                appScreen === 'CREATE' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                appScreen === 'CREATE' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
               }`}
             >
               🗺️ Créer (5)
@@ -1906,7 +2165,7 @@ export default function App() {
             <button
               onClick={() => setSimToolbarOpen(!simToolbarOpen)}
               className={`px-2.5 py-1 rounded-full text-[11px] font-black border ${
-                simToolbarOpen ? 'bg-[#FF5500] text-white border-white' : ui.card
+                simToolbarOpen ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
               }`}
             >
               🛠️ Test terrain {simToolbarOpen ? '▴' : '▾'}
@@ -1942,7 +2201,7 @@ export default function App() {
                   showToast('🎬 Moment 1 : Arrivée au poste (Mise en place • 0 tir)');
                 }}
                 className={`py-1.5 px-1.5 rounded-xl border ${
-                  traquePhase === 'MISE_EN_PLACE' ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                  traquePhase === 'MISE_EN_PLACE' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                 }`}
               >
                 🎬 1. Arrivée poste
@@ -2099,7 +2358,7 @@ export default function App() {
               }}
               className={`py-1.5 px-2 rounded-xl border ${
                 simRole === 'CHEF'
-                  ? 'bg-[#FF5500] text-white border-white'
+                  ? 'bg-[#FF5500] text-[#0B120E] border-white'
                   : simRole === 'CHEF_LIGNE'
                   ? 'bg-sky-600 text-white border-white'
                   : simRole === 'RABATTEUR'
@@ -2206,7 +2465,7 @@ export default function App() {
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className={`text-xs font-black ${pushBanner.urgent ? 'text-red-400' : 'text-[#FF5500]'}`}>
+                <div className={`text-xs font-black ${pushBanner.urgent ? 'text-red-400' : '${ui.textAccent}'}`}>
                   {pushBanner.title}
                 </div>
                 <div className="text-xs text-neutral-100 mt-0.5 leading-snug">{pushBanner.body}</div>
@@ -2245,18 +2504,18 @@ export default function App() {
         =================================================================== */}
         {appScreen === 'HOME' && (
           <div className="flex-1 flex flex-col justify-between p-4 overflow-y-auto space-y-3.5">
-            {/* BRAND HERO */}
-            <div className="pt-2 text-center space-y-1.5">
-              <div className="mx-auto w-16 h-16 rounded-3xl bg-[#121E18] border-2 border-[#FF5500] shadow-xl flex items-center justify-center">
-                <TayautStagLogo size={46} />
+            {/* BRAND HERO (CHARTE HALAOU! 1.0.0 — M1-A) */}
+            <div className="pt-2 text-center space-y-2">
+              <div className="mx-auto w-16 h-16 flex items-center justify-center drop-shadow-xl">
+                <TayautStagLogo size={64} />
               </div>
               <div>
-                <h1 className="text-2xl font-black tracking-tight">
-                  <span>TAY</span>
-                  <span className="text-[#FF5500]">AUT!</span>
+                <h1 className="text-2xl font-black tracking-wide leading-none">
+                  <span className={isDark ? 'text-white' : 'text-[#1F5E3B]'}>HALAOU</span>
+                  <span className="text-[#FF5500]">!</span>
                 </h1>
-                <p className={`text-xs font-bold mt-0.5 ${ui.muted}`}>
-                  Sécurité &amp; suivi de chasse • 100 % hors-ligne • Sans compte
+                <p className={`text-xs font-bold mt-1 ${ui.muted}`}>
+                  Battues organisées, 100 % hors-ligne • Sans compte
                 </p>
               </div>
             </div>
@@ -2275,14 +2534,16 @@ export default function App() {
                   }
                   setAppScreen('JOIN');
                 }}
-                className="w-full p-4 rounded-3xl bg-[#FF5500] hover:bg-[#FF6214] text-white border-2 border-white/90 shadow-xl shadow-[#FF5500]/25 text-left flex items-center justify-between gap-3 active:scale-[0.98] transition-all"
+                className={`w-full p-4 rounded-3xl bg-[#FF5500] hover:bg-[#FF6214] text-[#0B120E] border-2 shadow-xl shadow-[#FF5500]/25 text-left flex items-center justify-between gap-3 active:scale-[0.98] transition-all ${
+                  isDark ? 'border-white/90' : 'border-[#0B120E]'
+                }`}
               >
                 <div className="space-y-1">
-                  <div className="text-[11px] font-black uppercase tracking-wider bg-black/25 inline-block px-2.5 py-0.5 rounded-full">
+                  <div className="text-[11px] font-black uppercase tracking-wider bg-[#0B120E] text-white inline-block px-2.5 py-0.5 rounded-full">
                     🎯 Posté • Chef de ligne • Rabatteur
                   </div>
                   <div className="text-base font-black leading-tight">Rejoindre une chasse</div>
-                  <div className="text-xs text-white/95 font-semibold">
+                  <div className="text-xs text-[#0B120E]/85 font-bold">
                     Sans compte • Par lien WhatsApp, code, QR du Chef ou chasseur proche
                   </div>
                 </div>
@@ -2317,7 +2578,7 @@ export default function App() {
             {/* PERSISTENT LOCAL SESSIONS & REUSABLE ENCLOSURES (V2-READY) */}
             <div className={`rounded-2xl border p-3 space-y-2.5 ${ui.card}`}>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                   📂 Mes chasses enregistrées
                 </span>
                 <span className={`text-[11px] font-black px-2 py-0.5 rounded-full ${ui.badgeGreen}`}>
@@ -2337,7 +2598,7 @@ export default function App() {
                   <div className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${ui.cardAlt}`}>
                     <div className="min-w-0">
                       <div className="text-xs font-black truncate">
-                        🌲 {sessionInfo.name} <span className="font-mono text-[#FF5500]">#{sessionInfo.pin}</span>
+                        🌲 {sessionInfo.name} <span className={`font-mono ${ui.textAccent}`}>#{sessionInfo.pin}</span>
                       </div>
                       <div className={`text-[11px] font-bold ${ui.muted}`}>
                         {territoryName} • Battue #{currentTraqueNum} •{' '}
@@ -2366,7 +2627,7 @@ export default function App() {
                           setActiveTab('POSTE');
                         }
                       }}
-                      className="px-3 py-2.5 rounded-xl bg-[#FF5500] text-white font-black text-xs shrink-0 active:scale-95"
+                      className="px-3 py-2.5 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-xs shrink-0 active:scale-95"
                     >
                       Reprendre →
                     </button>
@@ -2414,13 +2675,13 @@ export default function App() {
             <div className="space-y-2">
               <div className="flex items-center justify-between border-b border-[#264232] pb-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <TayautStagLogo size={36} />
+                  <TayautStagLogo size={38} />
                   <div className="min-w-0">
-                    <div className="text-base font-black tracking-tight">
-                      <span>TAY</span>
-                      <span className="text-[#FF5500]">AUT!</span>
+                    <div className="text-base font-black tracking-wide leading-tight">
+                      <span className={isDark ? 'text-white' : 'text-[#1F5E3B]'}>HALAOU</span>
+                      <span className="text-[#FF5500]">!</span>
                     </div>
-                    <div className="text-[11px] font-black uppercase text-[#FF5500] truncate">
+                    <div className={`text-[11px] font-black uppercase truncate ${ui.textAccent}`}>
                       Rejoindre • {sessionInfo.name}
                     </div>
                   </div>
@@ -2507,7 +2768,7 @@ export default function App() {
                           setJoinCodeConfirmed(true);
                           showToast(`✓ Code #${sessionInfo.pin.trim()} reconnu : carte et règlement chargés ci-dessous.`);
                         }}
-                        className="px-3 min-h-[42px] py-2 rounded-xl bg-[#FF5500] text-white border border-white/60 font-black text-xs shrink-0 active:scale-95"
+                        className="px-3 min-h-[42px] py-2 rounded-xl bg-[#FF5500] text-[#0B120E] border border-white/60 font-black text-xs shrink-0 active:scale-95"
                       >
                         Valider
                       </button>
@@ -2565,12 +2826,12 @@ export default function App() {
                           type="button"
                           onClick={() => startIgnDownload('4G_DOWNLOADING')}
                           className={`w-full min-h-[48px] py-2.5 px-3 rounded-xl border-2 font-black text-xs flex items-center justify-between gap-2 text-left ${
-                            mapsDownloaded ? ui.cardAlt : 'bg-[#FF5500] text-white border-white shadow'
+                            mapsDownloaded ? ui.cardAlt : 'bg-[#FF5500] text-[#0B120E] border-white shadow'
                           }`}
                         >
                           <div className="leading-tight">
                             <div>📥 Télécharger la carte complète (14,2 Mo)</div>
-                            <div className={`text-[11px] font-bold ${mapsDownloaded ? ui.muted : 'text-white/90'}`}>
+                            <div className={`text-[11px] font-bold ${mapsDownloaded ? ui.muted : 'text-[#0B120E]/85'}`}>
                               Carte IGN + Photo satellite HD + Forêts ONF
                             </div>
                           </div>
@@ -2604,7 +2865,7 @@ export default function App() {
                     {/* CHEF'S REGULATION PDF & PLAN DE CHASSE (STRICT DISCREET TALLY BEFORE CHEF APPROVAL) */}
                     <div className={`p-3 rounded-2xl border space-y-2 ${ui.card}`}>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-black uppercase text-[#FF5500]">📜 Règlement du Chef &amp; Plan de Chasse</span>
+                        <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>📜 Règlement du Chef &amp; Plan de Chasse</span>
                         {huntRules.pdfName && (
                           <button
                             onClick={() => setRulesModalOpen(true)}
@@ -2658,7 +2919,7 @@ export default function App() {
                         className="mt-0.5 accent-[#FF5500] w-5 h-5 shrink-0"
                       />
                       <span className="text-[11px] leading-snug font-bold">
-                        Consignes lues et confirmées : j&apos;ai pris connaissance du règlement du Chef et du plan de chasse. <strong>TAYAUT! ne remplace pas l&apos;émargement papier officiel</strong> ni les règles légales de sécurité.
+                        Consignes lues et confirmées : j&apos;ai pris connaissance du règlement du Chef et du plan de chasse. <strong>Halaou ne remplace pas l&apos;émargement papier officiel</strong> ni les règles légales de sécurité.
                       </span>
                     </label>
                   </>
@@ -2708,7 +2969,7 @@ export default function App() {
                                 }
                               }}
                               className={`px-2.5 min-h-[48px] py-2 rounded-xl border text-left transition-all ${
-                                active ? 'bg-[#FF5500] text-white border-white shadow' : ui.cardAlt
+                                active ? 'bg-[#FF5500] text-[#0B120E] border-white shadow' : ui.cardAlt
                               }`}
                             >
                               <div className="text-xs font-black leading-tight">{placeOpt.label}</div>
@@ -2897,7 +3158,7 @@ export default function App() {
                                   showToast('Poste laissé « Pas encore tiré au sort » : vous pourrez le choisir plus tard.');
                                 }}
                                 className={`px-2.5 py-1 rounded-lg border text-[11px] font-black ${
-                                  sessionInfo.postNumber === 'À attribuer' ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                                  sessionInfo.postNumber === 'À attribuer' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                                 }`}
                               >
                                 🎲 Pas encore tiré
@@ -2920,7 +3181,7 @@ export default function App() {
                                     type="button"
                                     onClick={() => setSessionInfo({ ...sessionInfo, postNumber: p.number })}
                                     className={`px-2 py-2 rounded-xl font-black text-xs border text-left flex flex-col gap-0.5 ${
-                                      isSelected ? 'bg-[#FF5500] text-white border-white shadow' : ui.cardAlt
+                                      isSelected ? 'bg-[#FF5500] text-[#0B120E] border-white shadow' : ui.cardAlt
                                     }`}
                                   >
                                     <div className="flex items-center justify-between gap-1">
@@ -3080,7 +3341,7 @@ export default function App() {
                 <div className="flex items-center gap-2 min-w-0">
                   <TayautStagLogo size={28} />
                   <div className="min-w-0">
-                    <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                    <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                       Préparation de la Chasse • Étape {createStep}/5
                     </span>
                     <h2 className="text-xs font-black truncate">
@@ -3125,7 +3386,7 @@ export default function App() {
                     }}
                     className={`py-1.5 rounded-xl font-black text-[11px] border ${
                       createStep === st.s
-                        ? 'bg-[#FF5500] text-white border-white'
+                        ? 'bg-[#FF5500] text-[#0B120E] border-white'
                         : createStep > st.s
                         ? 'bg-[#1F5E3B] text-white border-emerald-400'
                         : ui.cardAlt
@@ -3143,7 +3404,7 @@ export default function App() {
                 {/* REUSE SAVED ENCLOSURE QUICK BAR */}
                 <div className={`rounded-2xl border p-2.5 space-y-1.5 ${ui.card}`}>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                    <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                       ♻️ Charger une enceinte déjà préparée
                     </span>
                   </div>
@@ -3210,7 +3471,7 @@ export default function App() {
                           ✕
                         </button>
                       )}
-                      <button type="submit" className="px-3.5 py-2 rounded-xl bg-[#FF5500] text-white font-black text-xs">
+                      <button type="submit" className="px-3.5 py-2 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-xs">
                         Aller
                       </button>
                     </form>
@@ -3225,7 +3486,7 @@ export default function App() {
                               setWizardSearchOpen(false);
                               if (wizardSearchInputRef.current) wizardSearchInputRef.current.blur();
                             }}
-                            className="text-[#FF5500]"
+                            className={`${ui.textAccent}`}
                           >
                             Fermer ✕
                           </button>
@@ -3252,7 +3513,7 @@ export default function App() {
                                 <div className="text-xs font-black truncate">{item.label}</div>
                                 <div className={`text-[11px] truncate ${ui.muted}`}>{item.context}</div>
                               </div>
-                              <span className="shrink-0 px-2 py-0.5 rounded bg-[#FF5500]/15 text-[#FF5500] font-mono font-black text-[11px]">
+                              <span className={`shrink-0 px-2 py-0.5 rounded bg-[#FF5500]/15 ${ui.textAccent} font-mono font-black text-[11px]`}>
                                 {item.kind}
                               </span>
                             </button>
@@ -3341,7 +3602,7 @@ export default function App() {
                             e.stopPropagation();
                             setWizMapFullscreenStep(null);
                           }}
-                          className="w-11 h-11 rounded-xl border flex items-center justify-center shadow bg-[#FF5500] text-white border-white"
+                          className="w-11 h-11 rounded-xl border flex items-center justify-center shadow bg-[#FF5500] text-[#0B120E] border-white"
                           title="Réduire la carte"
                         >
                           <IconFullscreen active={true} />
@@ -3516,7 +3777,7 @@ export default function App() {
                   {/* METRICS HEADER */}
                   <div className="absolute top-2 left-2 right-14 z-20 flex flex-col items-start gap-1 pointer-events-none">
                     <div className="bg-black/85 text-white px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-1 text-[11px] font-black w-full">
-                      <span className="text-[#FF5500] truncate">
+                      <span className={`${ui.textAccent} truncate`}>
                         {wizardEnceintePoints.length >= 3
                           ? `📐 ${wizardPolygonMetrics.hectares} ha • ${wizardPolygonMetrics.perimeterKm} km (${wizardEnceintePoints.length} plots)`
                           : `📐 ${wizardEnceintePoints.length} plot(s) — min. 3 pour fermer`}
@@ -3540,7 +3801,7 @@ export default function App() {
                         setWizMapFullscreenStep(wizMapFullscreenStep === 2 ? null : 2);
                       }}
                       className={`w-11 h-11 rounded-xl border flex items-center justify-center shadow ${
-                        wizMapFullscreenStep === 2 ? 'bg-[#FF5500] text-white border-white' : ui.card
+                        wizMapFullscreenStep === 2 ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                       }`}
                       title={wizMapFullscreenStep === 2 ? 'Réduire' : 'Plein écran'}
                     >
@@ -3647,6 +3908,18 @@ export default function App() {
                     >
                       🧹 Vider
                     </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        resetWizMapView();
+                        showToast('📍 Carte recentrée sur le Point Étape 1.');
+                      }}
+                      className="flex-1 py-2 px-2 rounded-xl font-black text-[11px] border bg-black/85 text-sky-300 border-sky-400/60 active:scale-95"
+                      title="Recentrer sur le point Étape 1"
+                    >
+                      📍 Point Étape 1
+                    </button>
                   </div>
 
                   <div
@@ -3692,6 +3965,32 @@ export default function App() {
                       preserveAspectRatio="xMidYMid slice"
                     >
                       <UniformMapSvgBackdrop mode={wizardStep2MapBg} showOnf={wizShowOnf} showCadastre={wizShowCadastre} />
+                      {/* PASSIVE STEP 1 LOCATION MARKER (NON-BLOCKING) */}
+                      <g className="pointer-events-none">
+                        <circle cx={wizardCenterPt.x} cy={wizardCenterPt.y} r="18" fill="#38BDF8" fillOpacity="0.22" />
+                        <circle cx={wizardCenterPt.x} cy={wizardCenterPt.y} r="8" fill="#0284C7" stroke="#FFFFFF" strokeWidth="3" />
+                        <rect
+                          x={wizardCenterPt.x - 54}
+                          y={wizardCenterPt.y - 38}
+                          width="108"
+                          height="22"
+                          rx="11"
+                          fill="#0B120E"
+                          fillOpacity="0.88"
+                          stroke="#38BDF8"
+                          strokeWidth="1.5"
+                        />
+                        <text
+                          x={wizardCenterPt.x}
+                          y={wizardCenterPt.y - 23}
+                          textAnchor="middle"
+                          fill="#E0F2FE"
+                          fontSize="11"
+                          fontWeight="900"
+                        >
+                          📍 Point Étape 1
+                        </text>
+                      </g>
                       {wizardPolygonMetrics.bbox && (
                         <rect
                           x={wizardPolygonMetrics.bbox.x}
@@ -3801,7 +4100,7 @@ export default function App() {
             {/* STEP 4 (SWAPPED AFTER POSTS) : GIBIER, PLAN DE CHASSE (0=INTERDIT, RÉSERVATION BLESSÉ & MODE DISCRET) */}
             {createStep === 4 && (
               <div className={`flex-1 rounded-2xl border p-3 space-y-2.5 overflow-y-auto ${ui.card}`}>
-                <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                   Espèces du plan de chasse (1 tap pour ajouter / retirer) :
                 </div>
                 <div className="grid grid-cols-4 gap-1.5">
@@ -3819,7 +4118,7 @@ export default function App() {
                             ]);
                         }}
                         className={`py-2 px-1 rounded-xl border text-center font-black text-[11px] ${
-                          active ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                          active ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                         }`}
                       >
                         <div>{pr.icon}</div>
@@ -3854,7 +4153,7 @@ export default function App() {
                         ]);
                         setWizardCustomSpeciesInput('');
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-[#FF5500] text-white font-black text-xs shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-[#FF5500] text-[#0B120E] font-black text-xs shrink-0"
                     >
                       + Ajouter
                     </button>
@@ -3878,7 +4177,7 @@ export default function App() {
                         >
                           −
                         </button>
-                        <span className="w-8 text-center text-xs font-black text-[#FF5500]">
+                        <span className={`w-8 text-center text-xs font-black ${ui.textAccent}`}>
                           {wizardCustomSpeciesQuota === 0 ? '0 (Int.)' : wizardCustomSpeciesQuota}
                         </span>
                         <button
@@ -3925,7 +4224,7 @@ export default function App() {
                             >
                               −
                             </button>
-                            <span className={`w-6 text-center font-black text-xs ${item.quota === 0 ? ui.textRed : 'text-[#FF5500]'}`}>
+                            <span className={`w-6 text-center font-black text-xs ${item.quota === 0 ? ui.textRed : '${ui.textAccent}'}`}>
                               {item.quota}
                             </span>
                             <button
@@ -3954,7 +4253,7 @@ export default function App() {
                 {/* PROVISIONAL BRACELET RESERVATION ON WOUNDED GAME */}
                 <label className={`rounded-2xl border p-2.5 flex items-start justify-between gap-2 cursor-pointer shrink-0 ${ui.card}`}>
                   <div className="space-y-0.5">
-                    <div className="text-xs font-black text-[#FF5500]">
+                    <div className={`text-xs font-black ${ui.textAccent}`}>
                       🩸 Réserver 1 bracelet sur animal blessé (Chien de sang)
                     </div>
                     <div className={`text-[11px] leading-snug font-semibold ${ui.muted}`}>
@@ -3972,7 +4271,7 @@ export default function App() {
                 {/* CONFIDENTIAL TALLY / ANTI-SCREENSHOT OPTION FOR CHEF */}
                 <label className={`rounded-2xl border p-2.5 flex items-start justify-between gap-2 cursor-pointer shrink-0 ${ui.card}`}>
                   <div className="space-y-0.5">
-                    <div className="text-xs font-black text-[#FF5500]">
+                    <div className={`text-xs font-black ${ui.textAccent}`}>
                       🔒 Masquer le tableau de prélèvements aux postés
                     </div>
                     <div className={`text-[11px] leading-snug font-semibold ${ui.muted}`}>
@@ -4019,7 +4318,7 @@ export default function App() {
                         type="button"
                         onClick={() => setWizardMapTool((t) => (t === 'ADD_POST' ? 'MOVE' : 'ADD_POST'))}
                         className={`px-2.5 py-1.5 rounded-xl font-black text-[11px] border ${
-                          wizardMapTool === 'ADD_POST' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                          wizardMapTool === 'ADD_POST' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                         }`}
                       >
                         🎯 Postes ({wizardDraftPosts.length})
@@ -4059,7 +4358,7 @@ export default function App() {
                         type="button"
                         onClick={() => setWizardShootingRuleDraft('OUTSIDE_ONLY')}
                         className={`px-2 py-1 rounded-lg text-[11px] font-black border ${
-                          wizardShootingRuleDraft === 'OUTSIDE_ONLY' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                          wizardShootingRuleDraft === 'OUTSIDE_ONLY' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                         }`}
                       >
                         Tir ext. seul
@@ -4068,7 +4367,7 @@ export default function App() {
                         type="button"
                         onClick={() => setWizardShootingRuleDraft('BOTH')}
                         className={`px-2 py-1 rounded-lg text-[11px] font-black border ${
-                          wizardShootingRuleDraft === 'BOTH' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                          wizardShootingRuleDraft === 'BOTH' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                         }`}
                       >
                         Ext. + Int.
@@ -4202,6 +4501,19 @@ export default function App() {
                           <span>{wizScaleBar.label}</span>
                           <div className="h-1.5 border-x-2 border-b-2 border-white" style={{ width: `${wizScaleBar.widthPx}px` }} />
                         </div>
+                        {wizardEnceintePoints.length >= 3 && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              resetWizMapView();
+                              showToast('🎯 Carte cadrée sur l’enceinte tracée.');
+                            }}
+                            className="pointer-events-auto px-2.5 py-1 rounded-xl bg-black/85 text-white border border-[#FF5500] text-[11px] font-black shadow active:scale-95"
+                          >
+                            🎯 Voir l’enceinte
+                          </button>
+                        )}
                       </div>
                       {/* COMPACT WIZARD STEP 3 MAP CONTROLS (FULLSCREEN + SAT/IGN + ONF + CADASTRE + RECENTRER) */}
                       <div className="absolute right-2 top-2 z-20 flex flex-col gap-1.5">
@@ -4212,7 +4524,7 @@ export default function App() {
                             setWizMapFullscreenStep(wizMapFullscreenStep === 3 ? null : 3);
                           }}
                           className={`w-11 h-11 rounded-xl border flex items-center justify-center shadow ${
-                            wizMapFullscreenStep === 3 ? 'bg-[#FF5500] text-white border-white' : ui.card
+                            wizMapFullscreenStep === 3 ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                           }`}
                           title={wizMapFullscreenStep === 3 ? 'Réduire' : 'Plein écran'}
                         >
@@ -4336,6 +4648,32 @@ export default function App() {
                           preserveAspectRatio="xMidYMid slice"
                         >
                           <UniformMapSvgBackdrop mode={wizardStep2MapBg} showOnf={wizShowOnf} showCadastre={wizShowCadastre} />
+                          {/* PASSIVE STEP 1 LOCATION MARKER (NON-BLOCKING) */}
+                          <g className="pointer-events-none">
+                            <circle cx={wizardCenterPt.x} cy={wizardCenterPt.y} r="18" fill="#38BDF8" fillOpacity="0.22" />
+                            <circle cx={wizardCenterPt.x} cy={wizardCenterPt.y} r="8" fill="#0284C7" stroke="#FFFFFF" strokeWidth="3" />
+                            <rect
+                              x={wizardCenterPt.x - 54}
+                              y={wizardCenterPt.y - 38}
+                              width="108"
+                              height="22"
+                              rx="11"
+                              fill="#0B120E"
+                              fillOpacity="0.88"
+                              stroke="#38BDF8"
+                              strokeWidth="1.5"
+                            />
+                            <text
+                              x={wizardCenterPt.x}
+                              y={wizardCenterPt.y - 23}
+                              textAnchor="middle"
+                              fill="#E0F2FE"
+                              fontSize="11"
+                              fontWeight="900"
+                            >
+                              📍 Point Étape 1
+                            </text>
+                          </g>
                           {wizardEnceintePoints.length >= 3 && (
                             <>
                               <polygon
@@ -4412,7 +4750,7 @@ export default function App() {
                     {/* CHEFS DE LIGNE */}
                     <div className="space-y-1.5 pb-2 border-b border-stone-600/40">
                       <div className="flex items-center justify-between">
-                        <div className="text-[11px] font-black uppercase text-[#FF5500]">Chefs de ligne (optionnel à l&apos;avance)</div>
+                        <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>Chefs de ligne (optionnel à l&apos;avance)</div>
                         <button
                           type="button"
                           onClick={() => {
@@ -4473,7 +4811,7 @@ export default function App() {
 
                     {/* POSTES ÉDITABLES (NUMÉRO + LIGNE + NOTE + SUPPRESSION CONFIRMÉE) */}
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-black uppercase text-[#FF5500]">Postes ({wizardDraftPosts.length})</div>
+                      <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>Postes ({wizardDraftPosts.length})</div>
                       {wizardDraftPosts.length === 0 ? (
                         <div className={`p-3 rounded-xl border text-center text-xs font-bold ${ui.cardAlt}`}>
                           Aucun poste — passez en Vue Carte pour placer les postes.
@@ -4489,7 +4827,7 @@ export default function App() {
                                   prev.map((x) => (x.id === p.id ? { ...x, number: e.target.value } : x))
                                 )
                               }
-                              className={`w-12 px-1.5 py-1.5 rounded border font-black text-xs text-center text-[#FF5500] shrink-0 ${ui.card}`}
+                              className={`w-12 px-1.5 py-1.5 rounded border font-black text-xs text-center ${ui.textAccent} shrink-0 ${ui.card}`}
                               title="Numéro de poste"
                             />
                             <select
@@ -4538,7 +4876,7 @@ export default function App() {
 
                     {/* REPÈRES OFFICIELS (POIS) ÉDITABLES & SUPPRIMABLES */}
                     <div className="space-y-1.5 pt-1 border-t border-stone-600/40">
-                      <div className="text-[11px] font-black uppercase text-[#FF5500]">Repères officiels ({wizardDraftPois.length})</div>
+                      <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>Repères officiels ({wizardDraftPois.length})</div>
                       {wizardDraftPois.map((poi) => {
                         const cat = POI_CATEGORIES.find((c) => c.id === poi.categoryId) || POI_CATEGORIES[0];
                         return (
@@ -4577,7 +4915,7 @@ export default function App() {
               <div className={`flex-1 rounded-2xl border p-3 space-y-2 overflow-y-auto ${ui.card}`}>
                 <div className={`p-2.5 rounded-xl border space-y-1 text-xs ${ui.cardAlt}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-[#FF5500] uppercase text-[11px]">1. Lieu, Territoire &amp; Règlement</span>
+                    <span className={`font-black ${ui.textAccent} uppercase text-[11px]`}>1. Lieu, Territoire &amp; Règlement</span>
                     <button onClick={() => setCreateStep(1)} className="text-[11px] font-black underline">
                       Modifier
                     </button>
@@ -4593,7 +4931,7 @@ export default function App() {
 
                 <div className={`p-2.5 rounded-xl border space-y-1.5 text-xs ${ui.cardAlt}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-[#FF5500] uppercase text-[11px]">2. Contour &amp; Cartes hors-ligne</span>
+                    <span className={`font-black ${ui.textAccent} uppercase text-[11px]`}>2. Contour &amp; Cartes hors-ligne</span>
                     <button onClick={() => setCreateStep(2)} className="text-[11px] font-black underline">
                       Modifier
                     </button>
@@ -4621,7 +4959,7 @@ export default function App() {
 
                 <div className={`p-2.5 rounded-xl border space-y-1 text-xs ${ui.cardAlt}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-[#FF5500] uppercase text-[11px]">3. Postes, Lignes &amp; Règle de tir</span>
+                    <span className={`font-black ${ui.textAccent} uppercase text-[11px]`}>3. Postes, Lignes &amp; Règle de tir</span>
                     <button onClick={() => setCreateStep(3)} className="text-[11px] font-black underline">
                       Modifier
                     </button>
@@ -4640,7 +4978,7 @@ export default function App() {
 
                 <div className={`p-2.5 rounded-xl border space-y-1 text-xs ${ui.cardAlt}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-[#FF5500] uppercase text-[11px]">4. Gibier &amp; Plan de Chasse ({wizardQuotas.length} espèces)</span>
+                    <span className={`font-black ${ui.textAccent} uppercase text-[11px]`}>4. Gibier &amp; Plan de Chasse ({wizardQuotas.length} espèces)</span>
                     <button onClick={() => setCreateStep(4)} className="text-[11px] font-black underline">
                       Modifier
                     </button>
@@ -4710,7 +5048,12 @@ export default function App() {
                     setEnceintePoints(wizardEnceintePoints);
                     setP2pRelayActive(wizardIgnLayers.p2pArchive);
                     setHuntRules((p) => ({ ...p, pdfName: wizardPdfFileName, chefFreeNote: wizardChefFreeRule }));
-                    setSessionInfo((p) => ({ ...p, name: wizardHuntName, role: 'Chef' }));
+                    setSessionInfo((p) => ({
+                      ...p,
+                      name: wizardHuntName,
+                      role: 'Chef',
+                      postNumber: wizardReturnScreen === 'IN_SESSION' ? p.postNumber : 'À attribuer',
+                    }));
                     setIsApprovedCoChef(false);
                     setSimRole('CHEF');
                     setChefPilotageExpanded(true);
@@ -4756,10 +5099,10 @@ export default function App() {
                   className="flex items-center gap-1.5 min-w-0 text-left active:opacity-80 min-h-[38px]"
                   title="Retour à l'accueil / Mes chasses"
                 >
-                  <TayautStagLogo size={24} />
-                  <span className="font-black text-sm tracking-tight leading-none">
-                    <span>TAY</span>
-                    <span className="text-[#FF5500]">AUT!</span>
+                  <TayautStagLogo size={28} />
+                  <span className="px-1.5 py-0.5 rounded-lg bg-[#0B120E] border border-[#2E7D52] font-black text-[13px] tracking-wide leading-none">
+                    <span className="text-white">HALAOU</span>
+                    <span className="text-[#FF8A4C]">!</span>
                   </span>
                 </button>
 
@@ -4801,7 +5144,7 @@ export default function App() {
                     onClick={() => setToolsDrawerOpen((v) => !v)}
                     className={`px-2.5 min-h-[38px] rounded-xl border text-xs font-black flex items-center gap-1.5 ${
                       toolsDrawerOpen
-                        ? 'bg-[#FF5500] text-white border-white'
+                        ? 'bg-[#FF5500] text-[#0B120E] border-white'
                         : 'bg-black/25 hover:bg-black/35 border-white/25 text-white'
                     }`}
                     title="Règlement, Mémo Corne, Mode Poche, Cartes & Partage"
@@ -4903,14 +5246,31 @@ export default function App() {
               )}
 
               {/* ROW 2 : HUMAN-READABLE FIELD STATUS STRIP (POSTE / RÔLE | BATTUE + PHASE) */}
+              {(() => {
+                const hasAssignedPost = Boolean(
+                  sessionInfo.postNumber && sessionInfo.postNumber !== 'À attribuer'
+                );
+                const needsChefPostChoice =
+                  simRole !== 'RABATTEUR' &&
+                  isFullChef &&
+                  !hasAssignedPost &&
+                  traquePhase === 'MISE_EN_PLACE';
+                return (
               <div className="px-2.5 py-1 bg-black/30 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
                 <button
-                  onClick={() => setActiveTab('POSTE')}
+                  onClick={() => {
+                    setActiveTab('POSTE');
+                    if (needsChefPostChoice) setPosteSelectorOpen(true);
+                  }}
                   className={`flex items-center gap-1.5 font-black truncate min-h-[26px] ${
                     simRole === 'RABATTEUR'
                       ? beaterGpsActive
                         ? 'text-cyan-200'
                         : 'text-amber-200'
+                      : needsChefPostChoice
+                      ? 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200'
+                      : !hasAssignedPost && isFullChef
+                      ? 'text-emerald-200'
                       : isMyPostGpsLocked
                       ? 'text-emerald-200'
                       : 'text-amber-300 animate-pulse'
@@ -4922,6 +5282,10 @@ export default function App() {
                         ? beaterGpsActive
                           ? 'bg-cyan-300'
                           : 'bg-amber-400'
+                        : needsChefPostChoice
+                        ? 'bg-amber-400'
+                        : !hasAssignedPost && isFullChef
+                        ? 'bg-emerald-400'
                         : isMyPostGpsLocked
                         ? 'bg-emerald-400'
                         : 'bg-amber-400'
@@ -4932,6 +5296,10 @@ export default function App() {
                       ? beaterGpsActive
                         ? '🐕 Rabatteur • Position diffusée'
                         : '🐕 Rabatteur • Diffusion en pause'
+                      : needsChefPostChoice
+                      ? '👑 Chef de battue • Choisir un poste'
+                      : !hasAssignedPost && isFullChef
+                      ? '👑 Chef de battue • Pilotage'
                       : `Poste ${sessionInfo.postNumber} • ${
                           isMyPostGpsLocked ? 'Poste confirmé' : 'Arrivée à confirmer'
                         }`}
@@ -4962,11 +5330,13 @@ export default function App() {
                   </div>
                 )}
               </div>
+                );
+              })()}
             </header>
 
             {headerPhaseSheetOpen && isFullChef && (
               <div className={`px-3 py-2 border-b space-y-1.5 shrink-0 ${ui.subHeaderBg}`}>
-                <div className="flex items-center justify-between text-[11px] font-black uppercase text-[#FF5500]">
+                <div className={`flex items-center justify-between text-[11px] font-black uppercase ${ui.textAccent}`}>
                   <span>Phase de la Battue #{currentTraqueNum}</span>
                   <button onClick={() => setHeaderPhaseSheetOpen(false)} className={`${ui.muted} text-xs px-1.5`}>
                     ✕
@@ -5102,7 +5472,7 @@ export default function App() {
                             );
                           }}
                           className={`min-h-[46px] py-2 px-2.5 rounded-xl border font-black text-xs ${
-                            beaterGpsActive ? ui.cardAlt : 'bg-[#FF5500] text-white border-white'
+                            beaterGpsActive ? ui.cardAlt : 'bg-[#FF5500] text-[#0B120E] border-white'
                           }`}
                         >
                           {beaterGpsActive ? '⏸️ Pause GPS' : '📡 Reprendre GPS'}
@@ -5163,7 +5533,7 @@ export default function App() {
 
                     {/* COMPACT GAME CONSIGNES FOR BEATER */}
                     <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
-                      <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                      <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                         🐗 Consignes Gibier &amp; Tirs ({visibleActiveShots.length})
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -5195,7 +5565,7 @@ export default function App() {
                           setPosteSelectorOpen(true);
                           showToast('🎯 Basculé en Posté : choisissez votre ligne et votre poste !');
                         }}
-                        className="px-3 min-h-[42px] rounded-xl bg-[#FF5500] text-white font-black text-xs shrink-0"
+                        className="px-3 min-h-[42px] rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-xs shrink-0"
                       >
                         🎯 Passer Posté
                       </button>
@@ -5224,7 +5594,7 @@ export default function App() {
                       >
                         <span>🐗 Gibier &amp; Tirs</span>
                         {visibleActiveShots.length > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-full bg-[#FF5500] text-white text-[11px] font-black">
+                          <span className="px-1.5 py-0.5 rounded-full bg-[#FF5500] text-[#0B120E] text-[11px] font-black">
                             {visibleActiveShots.length}
                           </span>
                         )}
@@ -5278,7 +5648,7 @@ export default function App() {
                                   <div className={`p-2.5 rounded-xl border space-y-2 ${ui.cardAlt}`}>
                                     {huntLines.length > 0 && (
                                       <div className="space-y-1">
-                                        <div className="text-[11px] font-black text-[#FF5500]">1. Choisissez votre ligne :</div>
+                                        <div className={`text-[11px] font-black ${ui.textAccent}`}>1. Choisissez votre ligne :</div>
                                         <div className="flex flex-wrap gap-1.5">
                                           <button
                                             type="button"
@@ -5295,7 +5665,7 @@ export default function App() {
                                               type="button"
                                               onClick={() => setPosteLineFilter(ln.id)}
                                               className={`px-2.5 py-1 rounded-full text-[11px] font-black border ${
-                                                posteLineFilter === ln.id ? 'bg-[#FF5500] text-white border-white' : ui.card
+                                                posteLineFilter === ln.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                                               }`}
                                             >
                                               {ln.icon} {ln.name}
@@ -5316,7 +5686,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="space-y-1">
-                                      <div className="text-[11px] font-black text-[#FF5500]">2. Choisissez votre poste :</div>
+                                      <div className={`text-[11px] font-black ${ui.textAccent}`}>2. Choisissez votre poste :</div>
                                       <div className="flex flex-wrap gap-1.5">
                                         {filteredPickerPosts.map((p) => (
                                           <button
@@ -5333,7 +5703,7 @@ export default function App() {
                                             }}
                                             className={`px-3 py-1.5 rounded-xl font-black text-xs border ${
                                               sessionInfo.postNumber === p.number
-                                                ? 'bg-[#FF5500] text-white border-white'
+                                                ? 'bg-[#FF5500] text-[#0B120E] border-white'
                                                 : ui.card
                                             }`}
                                           >
@@ -5449,7 +5819,7 @@ export default function App() {
                                         setPosteModifyOpen(false);
                                         showToast(`🚩 Demande envoyée au Chef pour encadrer la ${myPostLine.name} !`);
                                       }}
-                                      className={`min-h-[42px] py-2 px-2.5 rounded-xl border font-black text-[11px] text-[#FF5500] ${ui.cardAlt}`}
+                                      className={`min-h-[42px] py-2 px-2.5 rounded-xl border font-black text-[11px] ${ui.textAccent} ${ui.cardAlt}`}
                                     >
                                       🚩 Chef de ligne
                                     </button>
@@ -5467,7 +5837,7 @@ export default function App() {
                         {/* BLOCK 2 : SEPARATE DEDICATED CARD — MES VOISINS & SÉCURITÉ (TRIPTYCH + CHEF DANGER PINS!) */}
                         <div className={`rounded-2xl border p-3 space-y-2.5 ${ui.card}`}>
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                            <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                               👀 Mes Voisins &amp; Sécurité (30°)
                             </span>
                             <span className={`px-2 py-0.5 rounded-lg text-[11px] font-black ${ui.cardAlt}`}>
@@ -5513,7 +5883,7 @@ export default function App() {
                                     {isRight ? 'Droite ➡️' : '⬅️ Gauche'}
                                   </span>
                                   <div className="text-xs font-black">Poste #{nb.number}</div>
-                                  <div className="text-sm font-black text-[#FF5500] tabular-nums">{nb.distMeters} m</div>
+                                  <div className={`text-sm font-black ${ui.textAccent} tabular-nums`}>{nb.distMeters} m</div>
                                   <div className="text-[11px] font-bold truncate max-w-full">{occName}</div>
                                   <span
                                     className={`px-1.5 py-0.5 rounded text-[10px] font-black ${
@@ -5526,17 +5896,39 @@ export default function App() {
                               );
                             };
 
+                            const isPhaseFinished = traquePhase === 'FIN_RELEVE' || traquePhase === 'CLOTUREE';
                             return (
                               <div className="grid grid-cols-11 gap-1.5 items-stretch">
                                 {renderNeighborCard(leftNb, false)}
                                 <div
-                                  className={`col-span-3 rounded-xl border-2 border-[#FF5500] p-2 flex flex-col items-center justify-center text-center gap-1 ${ui.appBg}`}
+                                  className={`col-span-3 rounded-xl border-2 p-2 flex flex-col items-center justify-center text-center gap-1 ${ui.appBg} ${
+                                    isPhaseFinished
+                                      ? 'border-red-500'
+                                      : isGenuinelyOpen
+                                      ? 'border-[#FF5500]'
+                                      : 'border-amber-400'
+                                  }`}
                                 >
                                   <span className={`text-[10px] font-black ${ui.muted}`}>🌲 Traque</span>
-                                  <div className="w-9 h-9 rounded-full bg-[#FF5500] text-white border-2 border-white flex items-center justify-center font-black text-xs shadow">
+                                  <div className="w-9 h-9 rounded-full bg-[#FF5500] text-[#0B120E] border-2 border-white flex items-center justify-center font-black text-xs shadow">
                                     P{sessionInfo.postNumber}
                                   </div>
-                                  <span className={`text-[10px] font-black ${ui.textGreen}`}>⬇ Tir OK</span>
+                                  {isPhaseFinished ? (
+                                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-black leading-tight ${ui.badgeRed}`}>
+                                      🛑 Fin de tir
+                                    </span>
+                                  ) : isGenuinelyOpen ? (
+                                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-black leading-tight ${ui.badgeGreen}`}>
+                                      ⬇ Secteur tir
+                                    </span>
+                                  ) : (
+                                    <div className="flex flex-col items-center gap-0.5">
+                                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-black leading-tight ${ui.badgeAmber}`}>
+                                        🔒 Tir fermé
+                                      </span>
+                                      <span className={`text-[9px] font-bold ${ui.muted}`}>⬇ Futur secteur</span>
+                                    </div>
+                                  )}
                                 </div>
                                 {renderNeighborCard(rightNb, true)}
                               </div>
@@ -5547,7 +5939,7 @@ export default function App() {
                           {nearbyDangerPois.length > 0 && (
                             <div className={`rounded-xl border p-2.5 space-y-1.5 ${ui.badgeRed}`}>
                               <div className="text-[11px] font-black flex items-center justify-between">
-                                <span>⚠️ Dangers signalés par le Chef</span>
+                                <span>⚠️ Dangers signalés</span>
                                 <span>{nearbyDangerPois.length} repère(s)</span>
                               </div>
                               {nearbyDangerPois.map((dp) => (
@@ -5564,29 +5956,45 @@ export default function App() {
                                   className="w-full text-left flex items-center justify-between gap-2 text-[11px] font-bold hover:underline"
                                 >
                                   <span className="truncate">
-                                    ⚠️ {dp.label} {dp.notes ? `(${dp.notes})` : ''}
+                                    ⚠️ {dp.label} {dp.inConeRange ? '(⛔ ±18°)' : ''}
                                   </span>
                                   <span className="font-mono font-black shrink-0">
                                     {dp.distMeters} m • {dp.cardinal}
                                   </span>
                                 </button>
                               ))}
+                              <div className="text-[10px] font-semibold opacity-90">
+                                Secteur ±18° tracé jusqu’à 300 m. Sur une route ou un chemin, vérifiez toute sa longueur.
+                              </div>
                             </div>
                           )}
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedPostId(myPostObj.id);
-                              setSelectedShotId(null);
-                              setActiveTab('CARTE');
-                              setCarteSubView('MAP');
-                            }}
-                            className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-[#1F5E3B] hover:bg-[#277248] text-white font-black text-xs border border-white/30 flex items-center justify-center gap-1.5"
-                          >
-                            <span>🗺️</span>
-                            <span>Voir mes angles 30° &amp; dangers sur la carte</span>
-                          </button>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedPostId(myPostObj.id);
+                                setSelectedShotId(null);
+                                setActiveTab('CARTE');
+                                setCarteSubView('MAP');
+                              }}
+                              className="min-h-[44px] py-2 px-2 rounded-xl bg-[#1F5E3B] hover:bg-[#277248] text-white font-black text-[11px] border border-white/30 flex items-center justify-center gap-1"
+                            >
+                              <span>🗺️</span>
+                              <span>Angles &amp; dangers</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAngleCheckAzimuth(computeOutwardAzimuthDeg(myPostObj, enceintePoints));
+                                setAngleCheckCameraOpen(true);
+                              }}
+                              className={`min-h-[44px] py-2 px-2 rounded-xl border-2 font-black text-[11px] flex items-center justify-center gap-1 ${ui.cardAlt}`}
+                            >
+                              <span>📷</span>
+                              <span>Repérer à la caméra</span>
+                            </button>
+                          </div>
                         </div>
 
                         {/* BLOCK 3 : DISCRETE ACCORDION FOR TECH-SAVVY HUNTERS ("EN FOUILLANT UN PEU") */}
@@ -5647,7 +6055,7 @@ export default function App() {
                         <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
                           <div className="flex items-center justify-between gap-2">
                             <div>
-                              <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                              <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                                 {canSeeFullTally ? 'Gibier Autorisé & Bracelets' : 'Consignes de Tir par Espèce'}
                               </span>
                               <h3 className="text-xs font-black">
@@ -5793,7 +6201,7 @@ export default function App() {
                             <div className="pt-2 mt-2 border-t border-dashed border-stone-500/40">
                               <button
                                 onClick={() => setShowArchivedTrash(!showArchivedTrash)}
-                                className="text-[11px] font-black text-[#FF5500] underline py-1"
+                                className={`text-[11px] font-black ${ui.textAccent} underline py-1`}
                               >
                                 🗑️ Tirs annulés ({shots.filter((s) => s.archived).length}) — Restaurer
                               </button>
@@ -5871,7 +6279,7 @@ export default function App() {
                             key={f.id}
                             onClick={() => setMapFilter(f.id)}
                             className={`px-2.5 py-1 rounded-lg font-black text-[11px] border shrink-0 ${
-                              mapFilter === f.id ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                              mapFilter === f.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                             }`}
                           >
                             {f.label}
@@ -5903,6 +6311,19 @@ export default function App() {
                           </button>
                         </div>
                       )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCarteSubView('MAP');
+                          setIsPlacingMapPin((v) => !v);
+                        }}
+                        className={`px-2.5 py-1 rounded-lg font-black text-[11px] border shrink-0 ${
+                          isPlacingMapPin ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
+                        }`}
+                      >
+                        {isPlacingMapPin ? '📍 Toucher carte...' : '📍 + Repère'}
+                      </button>
                     </div>
                   </div>
 
@@ -5952,7 +6373,7 @@ export default function App() {
                                     setSelectedShotId(shot.id);
                                     setCarteSubView('MAP');
                                   }}
-                                  className="min-h-[42px] py-2 rounded-xl bg-[#FF5500] text-white font-black text-[11px]"
+                                  className="min-h-[42px] py-2 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                                 >
                                   Voir Carte →
                                 </button>
@@ -5981,7 +6402,7 @@ export default function App() {
                   {/* SUBVIEW : POSTS & PINS LIST */}
                   {carteSubView === 'POSTS_PINS_LIST' && (
                     <div className="flex-1 overflow-y-auto p-3 space-y-3">
-                      {posts.length === 0 && pois.length === 0 ? (
+                      {posts.length === 0 && visiblePois.length === 0 ? (
                         <div className={`p-5 rounded-2xl border border-dashed text-center space-y-2 ${ui.card}`}>
                           <div className="text-2xl">📍</div>
                           <div className="text-xs font-black">Aucun poste ni repère configuré</div>
@@ -6050,21 +6471,47 @@ export default function App() {
                           </div>
 
                           <div className="space-y-1.5">
-                            <div className={`text-[11px] font-black uppercase ${ui.textAmber}`}>
-                              📍 Repères terrain ({pois.length})
+                            <div className="flex items-center justify-between gap-2">
+                              <span className={`text-[11px] font-black uppercase ${ui.textAmber}`}>
+                                📍 Repères terrain ({visiblePois.length})
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => openAddPinModal(null)}
+                                className="px-2.5 py-1 rounded-lg bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
+                              >
+                                + Ajouter
+                              </button>
                             </div>
-                            {pois.length === 0 ? (
+                            {visiblePois.length === 0 ? (
                               <div className={`p-3 rounded-xl border border-dashed text-[11px] ${ui.cardAlt} ${ui.muted}`}>
-                                Aucun repère particulier placé (parking, point d’eau, danger…).
+                                Aucun repère particulier placé (parking, point d’eau, danger, coulée…).
                               </div>
                             ) : (
-                              pois.map((poi) => {
+                              visiblePois.map((poi) => {
                                 const cat = POI_CATEGORIES.find((c) => c.id === poi.categoryId) || POI_CATEGORIES[0];
+                                const isPersonal = poi.visibility === 'PERSONAL';
+                                const isPending = poi.visibility === 'SHARED' && poi.validationStatus === 'PENDING';
                                 return (
                                   <div key={poi.id} className={`p-2.5 rounded-2xl border flex items-center justify-between gap-2 ${ui.card}`}>
                                     <div className="min-w-0">
-                                      <div className="text-xs font-black">
-                                        {cat.icon} {poi.label}
+                                      <div className="text-xs font-black flex items-center gap-1.5 flex-wrap">
+                                        <span>
+                                          {cat.icon} {poi.label}
+                                        </span>
+                                        <span
+                                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
+                                            isPersonal
+                                              ? ui.badgeBlue
+                                              : isPending
+                                              ? ui.badgeAmber
+                                              : poi.categoryId === 'DANGER'
+                                              ? ui.badgeRed
+                                              : ui.badgeGreen
+                                          }`}
+                                        >
+                                          {isPersonal ? '🔒 Perso' : isPending ? '⏳ À valider' : '✓ Partagé'}
+                                        </span>
                                       </div>
                                       <div className={`text-[11px] ${ui.muted}`}>{poi.notes || cat.label}</div>
                                     </div>
@@ -6178,7 +6625,7 @@ export default function App() {
                                 setBeaterGpsActive(true);
                                 showToast('📡 Diffusion GPS reprise vers les postés et le Chef.');
                               }}
-                              className="px-3 min-h-[42px] rounded-full bg-[#FF5500] text-white font-black text-[11px] border border-white shrink-0 active:scale-95"
+                              className="px-3 min-h-[42px] rounded-full bg-[#FF5500] text-[#0B120E] font-black text-[11px] border border-white shrink-0 active:scale-95"
                             >
                               📡 Reprendre GPS
                             </button>
@@ -6200,7 +6647,7 @@ export default function App() {
                               e.stopPropagation();
                               triggerPostGpsSync(false);
                             }}
-                            className="px-3 min-h-[42px] rounded-full bg-[#FF5500] text-white font-black text-[11px] border border-white shrink-0 active:scale-95"
+                            className="px-3 min-h-[42px] rounded-full bg-[#FF5500] text-[#0B120E] font-black text-[11px] border border-white shrink-0 active:scale-95"
                           >
                             {postGpsSyncState === 'CALIBRATING' ? '📡 Relevé...' : '🎯 Je suis au poste'}
                           </button>
@@ -6241,6 +6688,33 @@ export default function App() {
                             </div>
                           </div>
                         </div>
+
+                        {isPlacingMapPin && (
+                          <div className="bg-[#FF5500] text-[#0B120E] border-2 border-white px-2.5 py-1.5 rounded-xl text-[11px] font-black shadow-xl flex items-center gap-2 pointer-events-auto">
+                            <span>📍 Touchez un point sur la carte</span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openAddPinModal(null);
+                              }}
+                              className="px-2 py-1 rounded-lg bg-black/35 border border-white/50 text-[10px] font-black shrink-0"
+                            >
+                              🎯 Ma position GPS
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIsPlacingMapPin(false);
+                              }}
+                              className="px-1.5 py-0.5 rounded-lg bg-black/35 text-[10px] font-black shrink-0"
+                              aria-label="Annuler la pose de repère"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        )}
 
                         {nearbyBeaterAlert && (
                           <div className="bg-red-600 text-white border-2 border-white px-2.5 py-1 rounded-xl text-[11px] font-black shadow-xl">
@@ -6292,7 +6766,7 @@ export default function App() {
                             showToast(next === 'HEADING_UP' ? '🧭 Carte orientée Cap suivi' : '🧭 Carte orientée Nord en haut');
                           }}
                           className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-lg ${
-                            mapCompassMode === 'HEADING_UP' ? 'bg-[#FF5500] text-white border-white' : ui.card
+                            mapCompassMode === 'HEADING_UP' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                           }`}
                           title={
                             mapCompassMode === 'NORTH_UP'
@@ -6310,7 +6784,7 @@ export default function App() {
                             setTacticalMapFullscreen((v) => !v);
                           }}
                           className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-lg ${
-                            tacticalMapFullscreen ? 'bg-[#FF5500] text-white border-white' : ui.card
+                            tacticalMapFullscreen ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                           }`}
                           title={tacticalMapFullscreen ? 'Quitter plein écran' : 'Carte plein écran'}
                           aria-label="Plein écran carte"
@@ -6329,15 +6803,30 @@ export default function App() {
                         }}
                       >
                         <svg
+                          ref={tacticalSvgRef}
                           viewBox="190 150 820 760"
-                          onClick={() => {
-                            if (!dragMovedRef.current) {
-                              setSelectedShotId(null);
-                              setSelectedPostId(null);
-                              setSelectedPoiId(null);
+                          onClick={(e) => {
+                            if (dragMovedRef.current) return;
+                            if (isPlacingMapPin) {
+                              let svgX = 600;
+                              let svgY = 780;
+                              if (tacticalSvgRef.current) {
+                                const rect = tacticalSvgRef.current.getBoundingClientRect();
+                                if (rect.width > 0 && rect.height > 0) {
+                                  svgX = 190 + ((e.clientX - rect.left) / rect.width) * 820;
+                                  svgY = 150 + ((e.clientY - rect.top) / rect.height) * 760;
+                                }
+                              }
+                              openAddPinModal({ x: Math.round(svgX), y: Math.round(svgY) });
+                              return;
                             }
+                            setSelectedShotId(null);
+                            setSelectedPostId(null);
+                            setSelectedPoiId(null);
                           }}
-                          className="w-full h-full select-none overflow-visible cursor-grab active:cursor-grabbing"
+                          className={`w-full h-full select-none overflow-visible ${
+                            isPlacingMapPin ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'
+                          }`}
                           preserveAspectRatio="xMidYMid slice"
                         >
                           <UniformMapSvgBackdrop
@@ -6479,10 +6968,14 @@ export default function App() {
                             );
                           })}
 
-                          {/* OFFICIAL PINS (POIS) — VISIBLE & CLICKABLE AT ALL ZOOM LEVELS */}
-                          {pois.map((poi) => {
+                          {/* OFFICIAL, SHARED & PERSONAL PINS (POIS) — VISIBLE & CLICKABLE AT ALL ZOOM LEVELS */}
+                          {visiblePois.map((poi) => {
                             const cat = POI_CATEGORIES.find((c) => c.id === poi.categoryId) || POI_CATEGORIES[0];
                             const poiRadius = tacticalZoomInt <= 10 ? 13 : 12;
+                            const isPersonal = poi.visibility === 'PERSONAL';
+                            const isPending = poi.visibility === 'SHARED' && poi.validationStatus === 'PENDING';
+                            const isDanger = poi.categoryId === 'DANGER';
+                            const fillCol = isDanger ? '#DC2626' : isPersonal ? '#0284C7' : '#F59E0B';
                             return (
                               <g
                                 key={poi.id}
@@ -6495,13 +6988,28 @@ export default function App() {
                                 transform={mapCompassMode === 'HEADING_UP' ? `rotate(28 ${poi.x} ${poi.y})` : undefined}
                                 className="cursor-pointer"
                               >
-                                <circle cx={poi.x} cy={poi.y} r={poiRadius} fill="#F59E0B" stroke="#FFF" strokeWidth="2" />
+                                <circle
+                                  cx={poi.x}
+                                  cy={poi.y}
+                                  r={poiRadius}
+                                  fill={fillCol}
+                                  stroke={isPending ? '#FDE047' : '#FFF'}
+                                  strokeWidth="2"
+                                  strokeDasharray={isPending ? '3 2' : undefined}
+                                />
                                 <text x={poi.x} y={poi.y + 4} textAnchor="middle" fontSize="11">
                                   {cat.icon}
                                 </text>
-                                {tacticalZoomInt >= 18 && (
-                                  <text x={poi.x} y={poi.y + 22} textAnchor="middle" fill={mapStyle === 'SAT' ? '#FDE68A' : '#1E293B'} fontSize="8" fontWeight="900">
-                                    {poi.label}
+                                {(tacticalZoomInt >= 18 || isDanger || isPersonal || isPending) && (
+                                  <text
+                                    x={poi.x}
+                                    y={poi.y + 22}
+                                    textAnchor="middle"
+                                    fill={isDanger ? '#FCA5A5' : mapStyle === 'SAT' ? '#FDE68A' : '#1E293B'}
+                                    fontSize="8"
+                                    fontWeight="900"
+                                  >
+                                    {isPersonal ? `🔒 ${poi.label}` : isPending ? `⏳ ${poi.label}` : poi.label}
                                   </text>
                                 )}
                               </g>
@@ -6516,6 +7024,7 @@ export default function App() {
                             const isSelectedPost = selectedPostId === post.id;
                             const postLineColor = (huntLines.find((l) => l.id === post.lineId) || {}).color || '#94A3B8';
                             const sectors30 = computePostSafety30Sectors(post, posts, enceintePoints);
+                            const dangerSectors = computePostDangerSectors(post, visiblePois, 300);
                             const show30ForThisPost =
                               tacticalZoomInt >= 12 &&
                               (isSelectedPost ||
@@ -6618,6 +7127,17 @@ export default function App() {
                                         strokeWidth="1.3"
                                         strokeDasharray={isRadioConfirmed ? '5 4' : '3 2'}
                                       />
+                                      {dangerSectors.map((ds) => (
+                                        <path
+                                          key={`z12-danger-${post.id}-${ds.id}`}
+                                          d={describeSvgWedge(post.x, post.y, r30 * 1.1, ds.startAz, ds.endAz)}
+                                          fill="#DC2626"
+                                          fillOpacity={isMine || isSelectedPost ? '0.26' : '0.14'}
+                                          stroke="#F59E0B"
+                                          strokeWidth="1.3"
+                                          strokeDasharray="2 2"
+                                        />
+                                      ))}
                                     </g>
                                   )}
                                   <circle cx={post.x} cy={post.y} r="13" fill="none" stroke={postLineColor} strokeWidth="2.2" />
@@ -6684,6 +7204,45 @@ export default function App() {
                                       strokeWidth="1.6"
                                       strokeDasharray={isRadioConfirmed ? '5 4' : '4 2'}
                                     />
+                                    {dangerSectors.map((ds) => {
+                                      const dLabelPt = polarToCartesian(post.x, post.y, r30 * 0.9, ds.bearing);
+                                      return (
+                                        <g key={`z14-danger-${post.id}-${ds.id}`}>
+                                          <path
+                                            d={describeSvgWedge(post.x, post.y, r30 * 1.12, ds.startAz, ds.endAz)}
+                                            fill="#DC2626"
+                                            fillOpacity={isMine || isSelectedPost ? '0.30' : '0.16'}
+                                            stroke="#F59E0B"
+                                            strokeWidth="1.6"
+                                            strokeDasharray="3 2"
+                                          />
+                                          {(isMine || isSelectedPost || tacticalZoomInt >= 18) && r30 >= 58 && (
+                                            <g transform={mapCompassMode === 'HEADING_UP' ? `rotate(28 ${dLabelPt.x} ${dLabelPt.y})` : undefined}>
+                                              <rect
+                                                x={dLabelPt.x - 32}
+                                                y={dLabelPt.y - 6}
+                                                width="64"
+                                                height="12"
+                                                rx="3"
+                                                fill="#7F1D1D"
+                                                stroke="#FBBF24"
+                                                strokeWidth="1"
+                                              />
+                                              <text
+                                                x={dLabelPt.x}
+                                                y={dLabelPt.y + 2.5}
+                                                textAnchor="middle"
+                                                fill="#FEF3C7"
+                                                fontSize="6.4"
+                                                fontWeight="900"
+                                              >
+                                                ⚠️ ±18° DANGER
+                                              </text>
+                                            </g>
+                                          )}
+                                        </g>
+                                      );
+                                    })}
                                     {(isMine || isSelectedPost || tacticalZoomInt >= 18) && r30 >= 58 && (
                                       <>
                                         <g transform={mapCompassMode === 'HEADING_UP' ? `rotate(28 ${labelLeft30.x} ${labelLeft30.y})` : undefined}>
@@ -7035,7 +7594,7 @@ export default function App() {
                                       );
                                     }}
                                     className={`px-2.5 py-1.5 rounded-lg text-[11px] font-black border shrink-0 ${
-                                      hasClue ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                                      hasClue ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                                     }`}
                                   >
                                     {cl.label}
@@ -7067,18 +7626,20 @@ export default function App() {
                             )}
 
                             {/* QUICK STATUS, UNUCR & RESTRICTED EDIT/CANCEL ACTIONS */}
-                            <div className={`grid ${canModifySelectedShot ? 'grid-cols-2' : 'grid-cols-2'} gap-1.5 pt-0.5`}>
-                              <button
-                                onClick={() => {
-                                  setShots((prev) =>
-                                    prev.map((s) => (s.id === selectedShot.id ? { ...s, currentStatus: 'RECUPERE' } : s))
-                                  );
-                                  showToast('✓ Animal marqué comme récupéré !');
-                                }}
-                                className="min-h-[42px] py-2 rounded-xl bg-emerald-600 text-white font-black text-[11px]"
-                              >
-                                ✓ Récupéré
-                              </button>
+                            <div className={`grid ${isFullChef || canModifySelectedShot ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5 pt-0.5`}>
+                              {isFullChef && (
+                                <button
+                                  onClick={() => {
+                                    setShots((prev) =>
+                                      prev.map((s) => (s.id === selectedShot.id ? { ...s, currentStatus: 'RECUPERE' } : s))
+                                    );
+                                    showToast('✓ Animal marqué comme récupéré !');
+                                  }}
+                                  className="min-h-[42px] py-2 rounded-xl bg-emerald-600 text-white font-black text-[11px]"
+                                >
+                                  ✓ Récupéré
+                                </button>
+                              )}
                               <button
                                 onClick={() => setBloodDogSheetShotId(selectedShot.id)}
                                 className="min-h-[42px] py-2 rounded-xl bg-red-600 text-white font-black text-[11px]"
@@ -7146,7 +7707,7 @@ export default function App() {
                               {!isMyPostGpsLocked ? (
                                 <button
                                   onClick={() => triggerPostGpsSync(false)}
-                                  className="px-3 min-h-[40px] rounded-full bg-[#FF5500] text-white font-black text-[11px]"
+                                  className="px-3 min-h-[40px] rounded-full bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                                 >
                                   🎯 Confirmer mon arrivée
                                 </button>
@@ -7202,7 +7763,7 @@ export default function App() {
                                   <button
                                     type="button"
                                     onClick={() => openShotWizard(null, true, selectedPost)}
-                                    className="px-3 min-h-[40px] rounded-full bg-[#FF5500] text-white font-black text-[11px]"
+                                    className="px-3 min-h-[40px] rounded-full bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                                   >
                                     🎯 + Tir
                                   </button>
@@ -7214,23 +7775,69 @@ export default function App() {
                       )}
 
                       {/* POI INSPECTION DOCKED CARD BELOW MAP */}
-                      {selectedPoi && !selectedShot && !selectedPost && (
-                        <div className={`shrink-0 border-t-2 border-amber-500 p-3 flex items-center justify-between gap-2 shadow-2xl ${ui.card}`}>
-                          <div className="min-w-0">
-                            <div className="text-xs font-black">📍 {selectedPoi.label}</div>
-                            <div className={`text-[11px] font-semibold ${ui.muted}`}>
-                              {selectedPoi.notes} {selectedPoi.owner ? `• Par ${selectedPoi.owner}` : ''}
+                      {selectedPoi && !selectedShot && !selectedPost && (() => {
+                        const isPersonal = selectedPoi.visibility === 'PERSONAL';
+                        const isPending = selectedPoi.visibility === 'SHARED' && selectedPoi.validationStatus === 'PENDING';
+                        const canReviewPoi = isFullChef || simRole === 'CHEF_LIGNE';
+                        return (
+                          <div className={`shrink-0 border-t-2 border-amber-500 p-3 space-y-2 shadow-2xl ${ui.card}`}>
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <div className="text-xs font-black flex items-center gap-1.5 flex-wrap">
+                                  <span>📍 {selectedPoi.label}</span>
+                                  <span
+                                    className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                                      isPersonal ? ui.badgeBlue : isPending ? ui.badgeAmber : ui.badgeGreen
+                                    }`}
+                                  >
+                                    {isPersonal
+                                      ? '🔒 Personnel (moi seul)'
+                                      : isPending
+                                      ? '⏳ Proposé — en attente validation'
+                                      : '✓ Repère partagé'}
+                                  </span>
+                                </div>
+                                <div className={`text-[11px] font-semibold mt-0.5 ${ui.muted}`}>
+                                  {selectedPoi.notes || 'Aucune précision'} {selectedPoi.owner ? `• Par ${selectedPoi.owner}` : ''}
+                                </div>
+                              </div>
+                              <button
+                                onClick={() => setSelectedPoiId(null)}
+                                className={`w-10 h-10 rounded-full border flex items-center justify-center text-sm font-black shrink-0 ${ui.cardAlt}`}
+                                aria-label="Fermer le repère"
+                              >
+                                ✕
+                              </button>
                             </div>
+                            {isPending && canReviewPoi ? (
+                              <div className="grid grid-cols-2 gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => approveSharedPoi(selectedPoi.id)}
+                                  className="min-h-[40px] py-1.5 px-2 rounded-xl bg-emerald-600 text-white font-black text-[11px]"
+                                >
+                                  ✓ Valider &amp; partager
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => rejectOrDeletePoi(selectedPoi.id, true)}
+                                  className="min-h-[40px] py-1.5 px-2 rounded-xl bg-red-600 text-white font-black text-[11px]"
+                                >
+                                  ✕ Écarter
+                                </button>
+                              </div>
+                            ) : (selectedPoi.createdByMe || isFullChef) ? (
+                              <button
+                                type="button"
+                                onClick={() => rejectOrDeletePoi(selectedPoi.id, false)}
+                                className={`min-h-[38px] px-3 py-1.5 rounded-xl font-black text-[11px] ${ui.badgeRed}`}
+                              >
+                                🗑️ Supprimer ce repère
+                              </button>
+                            ) : null}
                           </div>
-                          <button
-                            onClick={() => setSelectedPoiId(null)}
-                            className={`w-10 h-10 rounded-full border flex items-center justify-center text-sm font-black shrink-0 ${ui.cardAlt}`}
-                            aria-label="Fermer le repère"
-                          >
-                            ✕
-                          </button>
-                        </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   )}
                 </div>
@@ -7372,7 +7979,7 @@ export default function App() {
                               setCarteSubView('MAP');
                               showToast(`📍 Carte centrée sur le Poste #${chefSosAlert.postNumber}.`);
                             }}
-                            className="min-h-[42px] py-1.5 px-2 rounded-xl bg-[#FF5500] text-white font-black text-[11px]"
+                            className="min-h-[42px] py-1.5 px-2 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                           >
                             📍 Localiser
                           </button>
@@ -7410,20 +8017,256 @@ export default function App() {
                       </div>
                     )}
 
-                    {/* PINNED SEQUENTIAL PILOTAGE BANNER ABOVE CHEF SUB-TABS (EXPANDED BY DEFAULT, OBVIOUS WHEN COLLAPSED!) */}
-                    {isFullChef && (
-                      chefPilotageExpanded ? (
-                        <div className={`rounded-2xl border-2 border-[#FF5500] p-3 space-y-2 ${ui.card}`}>
-                          <div className="flex items-center justify-between gap-1.5">
-                            <div className="min-w-0">
-                              <span className="text-[11px] font-black uppercase text-[#FF5500] block truncate">
-                                📯 Pilotage • Battue #{currentTraqueNum} ({sessionInfo.name})
-                              </span>
-                              <div className={`text-[11px] font-bold ${ui.muted}`}>
-                                Code #{sessionInfo.pin} • {syncedGpsPostsCount}/{posts.length} postés prêts
+                    {/* PINNED SEQUENTIAL PILOTAGE BANNER ABOVE CHEF SUB-TABS (ADR-022 4-LEVEL REDESIGN) */}
+                    {isFullChef && (() => {
+                      const currentPhaseIndex =
+                        traquePhase === 'TRAQUE_ACTIVE' ? 1 : traquePhase === 'FIN_RELEVE' ? 2 : 0;
+                      const allPostsReady = syncedGpsPostsCount === posts.length && posts.length > 0;
+                      return chefPilotageExpanded ? (
+                        <div className={`rounded-2xl border overflow-hidden ${ui.card}`}>
+                          <div
+                            style={{ borderLeftWidth: '5px', borderLeftColor: currentPhaseMeta.color }}
+                            className="p-3 space-y-2.5"
+                          >
+                            {/* LEVEL 1 : CLEAN 1-LINE HEADER + READY PILL + COLLAPSE */}
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0 space-y-1">
+                                <span className={`text-[11px] font-black uppercase ${ui.textAccent} block truncate`}>
+                                  📯 GESTION DE LA BATTUE #{currentTraqueNum}
+                                </span>
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span className="text-xs font-black truncate">{sessionInfo.name}</span>
+                                  <span
+                                    className={`px-2 py-0.5 rounded-full text-[11px] font-black shrink-0 ${
+                                      allPostsReady ? ui.badgeGreen : ui.badgeAmber
+                                    }`}
+                                  >
+                                    {syncedGpsPostsCount}/{posts.length} prêts
+                                  </span>
+                                </div>
                               </div>
+                              <button
+                                type="button"
+                                onClick={() => setChefPilotageExpanded(false)}
+                                className={`px-2.5 min-h-[38px] py-1.5 rounded-xl border font-black text-[11px] shrink-0 ${ui.cardAlt}`}
+                                title="Replier le bandeau Pilotage & Phase"
+                              >
+                                Réduire ▴
+                              </button>
                             </div>
-                            <div className="flex items-center gap-1 shrink-0">
+
+                            {/* LEVEL 2 : UNIFIED CHRONOLOGICAL SEGMENTED PHASE TRACK (1 -> 2 -> 3) */}
+                            <div className={`grid grid-cols-3 gap-1 p-1 rounded-xl border ${ui.cardAlt}`}>
+                              {HUNT_PHASES.map((ph, idx) => {
+                                const active = traquePhase === ph.id;
+                                const done = currentPhaseIndex > idx;
+                                return (
+                                  <button
+                                    key={ph.id}
+                                    type="button"
+                                    onClick={() => {
+                                      if (ph.id === traquePhase) return;
+                                      if (ph.id === 'TRAQUE_ACTIVE' && missingPostsList.length > 0) {
+                                        setChefGpsWarningBanner(true);
+                                        return;
+                                      }
+                                      if (ph.id === 'FIN_RELEVE') {
+                                        setConfirmDialog({
+                                          title: '📯 Passer en Fin de battue ?',
+                                          message:
+                                            'Toutes les lignes encore ouvertes seront automatiquement suspendues et les armes devront être déchargées.',
+                                          confirmLabel: 'Confirmer Fin / Relève',
+                                          dangerous: true,
+                                          onConfirm: () => {
+                                            setChefGpsWarningBanner(false);
+                                            setTraquePhase('FIN_RELEVE');
+                                            setHuntLines((prev) => prev.map((l) => ({ ...l, shootingOpen: false })));
+                                            triggerPush('📯 FIN DE BATTUE / RELÈVE', 'Armes déchargées. Zones UNUCR activées.');
+                                            showToast(`Phase basculée : ${ph.label}`);
+                                          },
+                                        });
+                                        return;
+                                      }
+                                      setChefGpsWarningBanner(false);
+                                      setTraquePhase(ph.id);
+                                      showToast(`Phase basculée : ${ph.label}`);
+                                    }}
+                                    style={{ backgroundColor: active ? ph.color : undefined }}
+                                    className={`min-h-[42px] py-1.5 px-1.5 rounded-lg font-black text-[11px] leading-tight flex items-center justify-center gap-1 transition-all ${
+                                      active
+                                        ? isDark
+                                          ? 'text-[#0B120E] border-[1.5px] border-white shadow-sm'
+                                          : 'text-[#0B120E] border-[1.5px] border-[#0B120E] shadow-sm'
+                                        : ui.muted
+                                    }`}
+                                  >
+                                    <span
+                                      className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black shrink-0 ${
+                                        active
+                                          ? 'bg-[#0B120E] text-white'
+                                          : done
+                                          ? 'bg-[#1F5E3B] text-white'
+                                          : isDark
+                                          ? 'bg-[#121E18] border border-[#264232] text-[#F4F7F4]'
+                                          : 'bg-white border border-[#CFD8D0] text-[#111C15]'
+                                      }`}
+                                    >
+                                      {done ? '✓' : idx + 1}
+                                    </span>
+                                    <span className="truncate">{ph.shortLabel}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            {/* LEVEL 3 : COHESIVE PRIMARY ACTION CONTAINER */}
+                            <div className={`rounded-xl border p-2.5 space-y-2 ${ui.cardAlt}`}>
+                              <div className={`text-[11px] font-bold leading-snug ${ui.muted}`}>
+                                {traquePhase === 'TRAQUE_ACTIVE'
+                                  ? 'Battue en cours : sonnez la fin pour décharger les armes et relever les tirs.'
+                                  : traquePhase === 'FIN_RELEVE'
+                                  ? 'Relevé des tirs en cours : lancez la battue suivante ou clôturez la journée.'
+                                  : 'Placement & pointage : sonnez le début dès que vos postés sont prêts.'}
+                              </div>
+
+                              {traquePhase === 'MISE_EN_PLACE' ? (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (missingPostsList.length > 0) {
+                                      setChefGpsWarningBanner(true);
+                                      return;
+                                    }
+                                    setChefGpsWarningBanner(false);
+                                    setTraquePhase('TRAQUE_ACTIVE');
+                                    triggerPush('📯 BATTUE EN COURS', 'Le tir est ouvert. Déclarez vos tirs.');
+                                    showToast(`🎺 Battue #${currentTraqueNum} ouverte !`);
+                                  }}
+                                  className={`w-full min-h-[48px] py-2.5 px-3 text-xs flex items-center justify-center gap-2 ${ui.primaryBtn}`}
+                                >
+                                  <span>🎺 SONNER LE DÉBUT DE BATTUE ({syncedGpsPostsCount}/{posts.length} prêts)</span>
+                                </button>
+                              ) : traquePhase === 'TRAQUE_ACTIVE' ? (
+                                <div className="grid grid-cols-5 gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setConfirmDialog({
+                                        title: '📯 Passer en Fin de battue ?',
+                                        message:
+                                          'Toutes les lignes encore ouvertes seront automatiquement suspendues et les armes devront être déchargées.',
+                                        confirmLabel: 'Confirmer Fin / Relève',
+                                        dangerous: true,
+                                        onConfirm: () => {
+                                          setTraquePhase('FIN_RELEVE');
+                                          setHuntLines((prev) => prev.map((l) => ({ ...l, shootingOpen: false })));
+                                          triggerPush('📯 FIN DE BATTUE / RELÈVE', 'Armes déchargées. Zones UNUCR activées.');
+                                        },
+                                      })
+                                    }
+                                    className={`col-span-3 min-h-[46px] py-2 px-2 text-xs ${ui.primaryBtn}`}
+                                  >
+                                    📯 SONNER LA FIN DE BATTUE
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setConfirmDialog({
+                                        title: "🛑 ARRÊT D'URGENCE DE LA BATTUE ?",
+                                        message:
+                                          'Tous les chasseurs recevront immédiatement la consigne : ARMES DÉCHARGÉES / FIN DE TIR.',
+                                        confirmLabel: '🛑 ARRÊTER',
+                                        dangerous: true,
+                                        onConfirm: () => {
+                                          setTraquePhase('FIN_RELEVE');
+                                          setHuntLines((prev) => prev.map((l) => ({ ...l, shootingOpen: false })));
+                                          triggerPush("🛑 ARRÊT D'URGENCE", 'Déchargez immédiatement les armes.');
+                                          showToast("🛑 Battue arrêtée d'urgence et lignes fermées !");
+                                        },
+                                      })
+                                    }
+                                    className="col-span-2 min-h-[46px] py-2 px-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-black text-xs border-2 border-white shadow"
+                                  >
+                                    🛑 URGENCE
+                                  </button>
+                                </div>
+                              ) : (
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => setNewTraqueModalOpen(true)}
+                                    className={`min-h-[46px] py-2 px-2.5 text-xs ${ui.primaryBtn}`}
+                                  >
+                                    🔄 Battue #{currentTraqueNum + 1}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setBilanModalOpen(true)}
+                                    className={`min-h-[46px] py-2 px-2.5 text-xs ${ui.secondaryGreenBtn}`}
+                                  >
+                                    🏁 Clôturer chasse
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* SAFETY WARNING WITH REAL MISSING POSTS LIST */}
+                            {chefGpsWarningBanner && missingPostsList.length > 0 && (
+                              <div
+                                className={`p-2.5 rounded-xl border-2 space-y-2 text-[11px] ${
+                                  isDark ? 'bg-amber-500/20 border-amber-400' : 'bg-amber-100 border-amber-600'
+                                }`}
+                              >
+                                <div className={`font-black ${isDark ? 'text-amber-300' : 'text-amber-950'}`}>
+                                  ⚠️ Sécurité : {missingPostsList.length} poste(s) non confirmé(s) :{' '}
+                                  {missingPostsList
+                                    .slice(0, 4)
+                                    .map((p) => `Poste #${p.number} (${p.occupants[0]?.name.split(' ')[0] || 'Vide'})`)
+                                    .join(', ')}
+                                  {missingPostsList.length > 4 ? ` (+${missingPostsList.length - 4})` : ''}
+                                </div>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  <button
+                                    onClick={() => {
+                                      const unreachable = missingPostsList.filter((p) => p.deadZoneSince || isOfflineZoneBlanche);
+                                      if (unreachable.length > 0) {
+                                        triggerPush(
+                                          '⚠️ RELANCE EN ATTENTE (ZONE BLANCHE)',
+                                          `${unreachable.map((p) => `Poste #${p.number}`).join(', ')} est hors réseau. Vérifiez par radio ou pointez (« 📻 Pointé »).`
+                                        );
+                                        showToast('⚠️ Relance mise en file : certain(s) poste(s) hors réseau — vérifiez par radio !');
+                                      } else {
+                                        triggerPush(
+                                          '🔔 RAPPEL CHEF DE BATTUE',
+                                          `Postes attendus : ${missingPostsList
+                                            .map((p) => `Poste #${p.number}`)
+                                            .join(', ')}. Confirmez votre arrivée au poste.`
+                                        );
+                                        showToast('🔔 Relance envoyée aux postes non confirmés.');
+                                      }
+                                    }}
+                                    className="min-h-[42px] py-1.5 px-2 rounded-lg bg-[#1F5E3B] text-white font-black border border-white/40 text-[11px]"
+                                  >
+                                    🔔 Relancer ({missingPostsList.length})
+                                  </button>
+                                  <button
+                                    onClick={() => {
+                                      setChefGpsWarningBanner(false);
+                                      setTraquePhase('TRAQUE_ACTIVE');
+                                      triggerPush('📯 BATTUE EN COURS', 'La battue est ouverte. Signalez vos tirs.');
+                                    }}
+                                    className={`min-h-[42px] py-1.5 px-2 rounded-lg bg-[#FF5500] text-[#0B120E] font-black border text-[11px] ${
+                                      isDark ? 'border-white' : 'border-[#0B120E]'
+                                    }`}
+                                  >
+                                    Forcer l&apos;ouverture →
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* LEVEL 4 : 2-COLUMN FOOTER (MODIFIER LA PRÉPA | RÈGLEMENT & QUOTAS) */}
+                            <div className="grid grid-cols-2 gap-2 pt-0.5">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -7431,185 +8274,22 @@ export default function App() {
                                   setCreateStep(1);
                                   setAppScreen('CREATE');
                                 }}
-                                className={`px-2 py-1.5 rounded-xl border font-black text-[11px] ${ui.cardAlt}`}
-                                title="Modifier la préparation de chasse"
+                                className={`min-h-[42px] py-2 px-2.5 rounded-xl border font-black text-[11px] ${ui.cardAlt}`}
+                                title="Modifier la préparation de la battue"
                               >
-                                🗺️ Prépa
+                                🗺️ Modifier la prépa
                               </button>
                               <button
                                 type="button"
-                                onClick={() => setChefPilotageExpanded(false)}
-                                className={`px-2.5 py-1.5 rounded-xl border font-black text-[11px] ${ui.cardAlt}`}
-                                title="Replier le bandeau Pilotage & Phase"
+                                onClick={() => setRulesModalOpen(true)}
+                                className={`min-h-[42px] py-2 px-2.5 rounded-xl border font-black text-[11px] ${ui.cardAlt}`}
+                                title="Ouvrir le règlement et les quotas"
                               >
-                                Réduire ▴
+                                📜 Règlement &amp; quotas
                               </button>
                             </div>
                           </div>
-
-                          {/* ALWAYS-VISIBLE 3-PHASE SWITCHER WHEN EXPANDED */}
-                          <div className={`grid grid-cols-3 gap-1 p-1 rounded-xl border ${ui.cardAlt}`}>
-                            {HUNT_PHASES.map((ph) => {
-                              const active = traquePhase === ph.id;
-                              return (
-                                <button
-                                  key={ph.id}
-                                  type="button"
-                                  onClick={() => {
-                                    if (ph.id === 'TRAQUE_ACTIVE' && missingPostsList.length > 0) {
-                                      setChefGpsWarningBanner(true);
-                                      return;
-                                    }
-                                    setChefGpsWarningBanner(false);
-                                    setTraquePhase(ph.id);
-                                    if (ph.id === 'FIN_RELEVE') {
-                                      setHuntLines((prev) => prev.map((l) => ({ ...l, shootingOpen: false })));
-                                    }
-                                    showToast(`Phase basculée : ${ph.label}`);
-                                  }}
-                                  style={{ backgroundColor: active ? ph.color : undefined, color: active ? '#000' : undefined }}
-                                  className={`min-h-[38px] py-1.5 px-1 rounded-lg font-black text-[11px] leading-tight ${!active ? ui.muted : 'shadow-sm'}`}
-                                >
-                                  {ph.shortLabel}
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                        {/* SEQUENTIAL PRIMARY CTA ADAPTED TO CURRENT PHASE */}
-                        {traquePhase === 'MISE_EN_PLACE' ? (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (missingPostsList.length > 0) {
-                                setChefGpsWarningBanner(true);
-                                return;
-                              }
-                              setChefGpsWarningBanner(false);
-                              setTraquePhase('TRAQUE_ACTIVE');
-                              triggerPush('📯 BATTUE EN COURS', 'Le tir est ouvert. Déclarez vos tirs.');
-                              showToast(`🎺 Battue #${currentTraqueNum} ouverte !`);
-                            }}
-                            className={`w-full min-h-[48px] py-2.5 px-3 text-xs flex items-center justify-center gap-2 ${ui.primaryBtn}`}
-                          >
-                            <span>🎺 SONNER LE DÉBUT DE BATTUE ({syncedGpsPostsCount}/{posts.length} prêts)</span>
-                          </button>
-                        ) : traquePhase === 'TRAQUE_ACTIVE' ? (
-                          <div className="grid grid-cols-5 gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setConfirmDialog({
-                                  title: '📯 Passer en Fin de battue ?',
-                                  message:
-                                    'Toutes les lignes encore ouvertes seront automatiquement suspendues et les armes devront être déchargées.',
-                                  confirmLabel: 'Confirmer Fin / Relève',
-                                  dangerous: true,
-                                  onConfirm: () => {
-                                    setTraquePhase('FIN_RELEVE');
-                                    setHuntLines((prev) => prev.map((l) => ({ ...l, shootingOpen: false })));
-                                    triggerPush('📯 FIN DE BATTUE / RELÈVE', 'Armes déchargées. Zones UNUCR activées.');
-                                  },
-                                })
-                              }
-                              className={`col-span-3 min-h-[46px] py-2 px-2 text-xs ${ui.primaryBtn}`}
-                            >
-                              📯 FIN DE BATTUE
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setConfirmDialog({
-                                  title: "🛑 ARRÊT D'URGENCE DE LA BATTUE ?",
-                                  message:
-                                    'Tous les chasseurs recevront immédiatement la consigne : ARMES DÉCHARGÉES / FIN DE TIR.',
-                                  confirmLabel: '🛑 ARRÊTER',
-                                  dangerous: true,
-                                  onConfirm: () => {
-                                    setTraquePhase('FIN_RELEVE');
-                                    setHuntLines((prev) => prev.map((l) => ({ ...l, shootingOpen: false })));
-                                    triggerPush("🛑 ARRÊT D'URGENCE", 'Déchargez immédiatement les armes.');
-                                    showToast("🛑 Battue arrêtée d'urgence et lignes fermées !");
-                                  },
-                                })
-                              }
-                              className="col-span-2 min-h-[46px] py-2 px-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-black text-xs border-2 border-white shadow"
-                            >
-                              🛑 URGENCE
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="grid grid-cols-2 gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setNewTraqueModalOpen(true)}
-                              className={`min-h-[46px] py-2 px-2.5 text-xs ${ui.primaryBtn}`}
-                            >
-                              🔄 Battue #{currentTraqueNum + 1}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setBilanModalOpen(true)}
-                              className={`min-h-[46px] py-2 px-2.5 text-xs ${ui.secondaryGreenBtn}`}
-                            >
-                              🏁 Clôturer chasse
-                            </button>
-                          </div>
-                        )}
-
-                        {/* SAFETY WARNING WITH REAL MISSING POSTS LIST */}
-                        {chefGpsWarningBanner && missingPostsList.length > 0 && (
-                          <div
-                            className={`p-2.5 rounded-xl border-2 space-y-2 text-[11px] ${
-                              isDark ? 'bg-amber-500/20 border-amber-400' : 'bg-amber-100 border-amber-600'
-                            }`}
-                          >
-                            <div className={`font-black ${isDark ? 'text-amber-300' : 'text-amber-950'}`}>
-                              ⚠️ Sécurité : {missingPostsList.length} poste(s) non confirmé(s) :{' '}
-                              {missingPostsList
-                                .slice(0, 4)
-                                .map((p) => `Poste #${p.number} (${p.occupants[0]?.name.split(' ')[0] || 'Vide'})`)
-                                .join(', ')}
-                              {missingPostsList.length > 4 ? ` (+${missingPostsList.length - 4})` : ''}
-                            </div>
-                            <div className="grid grid-cols-2 gap-1.5">
-                              <button
-                                onClick={() => {
-                                  const unreachable = missingPostsList.filter((p) => p.deadZoneSince || isOfflineZoneBlanche);
-                                  if (unreachable.length > 0) {
-                                    triggerPush(
-                                      '⚠️ RELANCE EN ATTENTE (ZONE BLANCHE)',
-                                      `${unreachable.map((p) => `Poste #${p.number}`).join(', ')} est hors réseau. Vérifiez par radio ou pointez (« 📻 Pointé »).`
-                                    );
-                                    showToast('⚠️ Relance mise en file : certain(s) poste(s) hors réseau — vérifiez par radio !');
-                                  } else {
-                                    triggerPush(
-                                      '🔔 RAPPEL CHEF DE BATTUE',
-                                      `Postes attendus : ${missingPostsList
-                                        .map((p) => `Poste #${p.number}`)
-                                        .join(', ')}. Confirmez votre arrivée au poste.`
-                                    );
-                                    showToast('🔔 Relance envoyée aux postes non confirmés.');
-                                  }
-                                }}
-                                className="min-h-[42px] py-1.5 px-2 rounded-lg bg-[#1F5E3B] text-white font-black border border-white/40 text-[11px]"
-                              >
-                                🔔 Relancer ({missingPostsList.length})
-                              </button>
-                              <button
-                                onClick={() => {
-                                  setChefGpsWarningBanner(false);
-                                  setTraquePhase('TRAQUE_ACTIVE');
-                                  triggerPush('📯 BATTUE EN COURS', 'La battue est ouverte. Signalez vos tirs.');
-                                }}
-                                className="min-h-[42px] py-1.5 px-2 rounded-lg bg-[#FF5500] text-white font-black border border-white/50 text-[11px]"
-                              >
-                                Forcer l&apos;ouverture →
-                              </button>
-                            </div>
-                          </div>
-                        )}
-                      </div>
+                        </div>
                       ) : (
                         /* OBVIOUS COLLAPSED BAR FOR PILOTAGE & PHASE */
                         <button
@@ -7629,12 +8309,16 @@ export default function App() {
                               {syncedGpsPostsCount}/{posts.length} prêts
                             </span>
                           </div>
-                          <span className="px-2.5 py-1 rounded-xl bg-[#FF5500] text-white font-black text-[11px] shrink-0">
+                          <span
+                            className={`px-2.5 py-1 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-[11px] border shrink-0 ${
+                              isDark ? 'border-white' : 'border-[#0B120E]'
+                            }`}
+                          >
                             ⚙️ Pilotage &amp; Phase ▾
                           </span>
                         </button>
-                      )
-                    )}
+                      );
+                    })()}
 
                     {/* CHEF 3-SEGMENTED SUB-TABS BAR (1. PARTAGE | 2. LIGNES | 3. TABLEAU & FIN) */}
                     <div className={`grid grid-cols-3 p-1 rounded-2xl border gap-1 ${ui.card}`}>
@@ -7647,7 +8331,7 @@ export default function App() {
                         {
                           id: 'LIGNES',
                           label: `🚩 Lignes (${syncedGpsPostsCount}/${posts.length})`,
-                          badge: pendingLeaderRequestsCount + pendingCoChefRequests.length > 0,
+                          badge: pendingLeaderRequestsCount + pendingCoChefRequests.length + pendingSharedPois.length > 0,
                         },
                         {
                           id: 'TABLEAU',
@@ -7768,7 +8452,7 @@ export default function App() {
                                 {/* ROW 1: POSTE + BADGE CHEF LIGNE + EDITABLE QUICK FIRST NAME + STATUS + MAP */}
                                 <div className="flex items-center justify-between gap-1.5">
                                   <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
-                                    <span className="font-black text-[#FF5500]">Poste #{p.number}</span>
+                                    <span className={`font-black ${ui.textAccent}`}>Poste #{p.number}</span>
                                     {isLineLeader && (
                                       <span className="px-1.5 py-0.5 rounded bg-[#1F5E3B] text-white font-black text-[10px]">
                                         🚩 Chef ligne
@@ -7833,7 +8517,7 @@ export default function App() {
                                     <button
                                       type="button"
                                       onClick={() => saveQuickHunterName(editingChefPostNameDraft)}
-                                      className="px-2.5 py-1.5 rounded-lg bg-[#FF5500] text-white font-black text-[11px]"
+                                      className="px-2.5 py-1.5 rounded-lg bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                                     >
                                       OK
                                     </button>
@@ -7874,7 +8558,7 @@ export default function App() {
                                   <button
                                     type="button"
                                     onClick={() => openShotWizard(null, true, p)}
-                                    className={`min-h-[36px] px-1.5 rounded-lg border border-[#FF5500] font-black text-[11px] text-[#FF5500] ${ui.cardAlt}`}
+                                    className={`min-h-[36px] px-1.5 rounded-lg border border-[#FF5500] font-black text-[11px] ${ui.textAccent} ${ui.cardAlt}`}
                                     title="Déclarer un tir pour ce poste"
                                   >
                                     🎯 + Tir
@@ -7958,7 +8642,7 @@ export default function App() {
                             <div className={`rounded-2xl border p-3 space-y-2.5 ${ui.card}`}>
                               <div className="flex items-center justify-between gap-2">
                                 <div className="min-w-0">
-                                  <span className="text-[11px] font-black uppercase text-[#FF5500] block truncate">
+                                  <span className={`text-[11px] font-black uppercase ${ui.textAccent} block truncate`}>
                                     🚩 Lignes &amp; Chasseurs ({visibleChefLines.length})
                                   </span>
                                   <div className={`text-[11px] font-bold ${ui.muted}`}>
@@ -8098,6 +8782,58 @@ export default function App() {
                                     </div>
                                   ))}
 
+                              {pendingSharedPois.map((poi) => {
+                                const cat = POI_CATEGORIES.find((c) => c.id === poi.categoryId) || POI_CATEGORIES[0];
+                                return (
+                                  <div
+                                    key={`pending-poi-${poi.id}`}
+                                    className={`p-2.5 rounded-xl border-2 space-y-2 text-[11px] ${
+                                      poi.categoryId === 'DANGER' ? ui.badgeRed : ui.badgeAmber
+                                    }`}
+                                  >
+                                    <div className="flex items-start justify-between gap-2">
+                                      <div className="min-w-0">
+                                        <div className="font-black">
+                                          {cat.icon} Repère proposé : {poi.label}
+                                        </div>
+                                        <div className="opacity-90">
+                                          Par {poi.owner || 'Chasseur'}{poi.notes ? ` • ${poi.notes}` : ''}
+                                        </div>
+                                      </div>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setSelectedShotId(null);
+                                          setSelectedPostId(null);
+                                          setSelectedPoiId(poi.id);
+                                          setActiveTab('CARTE');
+                                          setCarteSubView('MAP');
+                                        }}
+                                        className={`px-2 py-1 rounded-lg border font-black text-[10px] shrink-0 ${ui.card}`}
+                                      >
+                                        🗺️ Carte
+                                      </button>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-1.5">
+                                      <button
+                                        type="button"
+                                        onClick={() => approveSharedPoi(poi.id)}
+                                        className="min-h-[36px] py-1 px-2 rounded-lg bg-emerald-600 text-white font-black text-[11px]"
+                                      >
+                                        ✓ Valider &amp; partager
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => rejectOrDeletePoi(poi.id, true)}
+                                        className="min-h-[36px] py-1 px-2 rounded-lg bg-red-600 text-white font-black text-[11px]"
+                                      >
+                                        ✕ Écarter
+                                      </button>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+
                               {/* 1-LEVEL INDIVIDUALLY COLLAPSIBLE LINE CARDS */}
                               <div className="space-y-2">
                                 {visibleChefLines.map((ln) => {
@@ -8236,7 +8972,7 @@ export default function App() {
                                                 ln.shootingOpen
                                                   ? 'bg-emerald-700 text-white border-emerald-300'
                                                   : allLocked
-                                                  ? 'bg-[#FF5500] text-white border-white'
+                                                  ? 'bg-[#FF5500] text-[#0B120E] border-white'
                                                   : 'bg-amber-500 text-black border-black'
                                               }`}
                                             >
@@ -8347,7 +9083,7 @@ export default function App() {
                         {/* DISCREET MODE & WOUNDED RESERVATION SETTINGS (FULL CHEF) */}
                         {isFullChef && (
                           <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
-                            <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                            <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                               Règles d&apos;affichage &amp; Bracelets en battue
                             </div>
                             <button
@@ -8414,7 +9150,7 @@ export default function App() {
                         <div className={`rounded-2xl border p-3 space-y-2.5 ${ui.card}`}>
                           <div className="flex items-center justify-between gap-1.5">
                             <div className="min-w-0">
-                              <span className="text-[11px] font-black uppercase text-[#FF5500] block truncate">
+                              <span className={`text-[11px] font-black uppercase ${ui.textAccent} block truncate`}>
                                 Prélèvements &amp; Bracelets
                               </span>
                               <h3 className="text-xs font-black truncate">
@@ -8427,7 +9163,7 @@ export default function App() {
                                   type="button"
                                   onClick={() => setChefQuotaEditMode((v) => !v)}
                                   className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-black ${
-                                    chefQuotaEditMode ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                                    chefQuotaEditMode ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                                   }`}
                                 >
                                   {chefQuotaEditMode ? '✓ Terminer' : '⚙️ Quotas'}
@@ -8524,7 +9260,7 @@ export default function App() {
                                     >
                                       <span className={ui.textGreen}>✓</span>
                                       <span>Poste #{s.postNumber} {s.hunterName.split(' ')[0]}</span>
-                                      <span className={s.braceletTag ? 'text-[#FF5500] font-mono' : ui.muted}>
+                                      <span className={s.braceletTag ? `${ui.textAccent} font-mono` : ui.muted}>
                                         {s.braceletTag ? `• 🏷️ ${s.braceletTag}` : '• + Bracelet'}
                                       </span>
                                       <span>✏️</span>
@@ -8564,7 +9300,7 @@ export default function App() {
                                       >
                                         −1
                                       </button>
-                                      <span className="px-1.5 font-black text-[#FF5500]">{r.quota} alloué(s)</span>
+                                      <span className={`px-1.5 font-black ${ui.textAccent}`}>{r.quota} alloué(s)</span>
                                       <button
                                         type="button"
                                         onClick={() =>
@@ -8623,7 +9359,7 @@ export default function App() {
                             <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
                               <div className="flex items-center justify-between gap-2">
                                 <div className="min-w-0">
-                                  <span className="text-[11px] font-black uppercase text-[#FF5500] block">
+                                  <span className={`text-[11px] font-black uppercase ${ui.textAccent} block`}>
                                     🎯 Tous les tirs ({chefDisplayedShots.length})
                                   </span>
                                   <div className="text-[11px] font-black truncate">
@@ -8669,7 +9405,7 @@ export default function App() {
                                           <div className="min-w-0">
                                             <div className="font-black truncate flex items-center gap-1">
                                               {shotLine && <span>{shotLine.icon}</span>}
-                                              <span className="text-[#FF5500]">Poste #{s.postNumber}</span>
+                                              <span className={`${ui.textAccent}`}>Poste #{s.postNumber}</span>
                                               <span>• {s.hunterName}</span>
                                               <span className="px-1.5 py-0.5 rounded text-[11px] text-white" style={{ backgroundColor: vis.color }}>
                                                 {vis.label}
@@ -8687,7 +9423,7 @@ export default function App() {
                                                 setActiveTab('CARTE');
                                                 setCarteSubView('MAP');
                                               }}
-                                              className="min-h-[36px] px-2.5 rounded-lg bg-[#FF5500] text-white font-black text-[11px]"
+                                              className="min-h-[36px] px-2.5 rounded-lg bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                                             >
                                               Carte →
                                             </button>
@@ -8716,7 +9452,7 @@ export default function App() {
                               <span className="text-xs font-black">🏁 Fin de battue &amp; Clôture (Battue #{currentTraqueNum})</span>
                               <button
                                 onClick={() => setNewTraqueModalOpen(true)}
-                                className="min-h-[40px] px-3 rounded-full bg-[#FF5500] text-white font-black text-[11px] shrink-0"
+                                className="min-h-[40px] px-3 rounded-full bg-[#FF5500] text-[#0B120E] font-black text-[11px] shrink-0"
                               >
                                 🔄 Battue #{traquesHistory.length + 1}
                               </button>
@@ -8732,21 +9468,27 @@ export default function App() {
                     {/* ===================================================
                         CHEF SUB-TAB 1 : PARTAGE & SYNCHRONISATION HORS-RÉSEAU
                     =================================================== */}
-                    {chefSubTab === 'PARTAGE' && (
+                    {chefSubTab === 'PARTAGE' && (() => {
+                      const chefHasPost = Boolean(
+                        sessionInfo.postNumber && sessionInfo.postNumber !== 'À attribuer'
+                      );
+                      const chefInTraque = simRole === 'RABATTEUR';
+                      const highlightQrCard = traquePhase === 'FIN_RELEVE' || activeShots.length > 0;
+                      return (
                       <div className="space-y-2.5">
-                        {/* INVITATION PIN, LINK & ENTRY QR MASTER */}
+                        {/* 1. INVITATION PIN, LINK & ENTRY QR MASTER */}
                         <div className={`rounded-2xl border p-3 space-y-2.5 ${ui.card}`}>
                           <div className="flex items-center justify-between gap-2">
                             <div>
-                              <div className="text-[11px] font-black uppercase text-[#FF5500]">
-                                1. Inviter &amp; Faire rejoindre la chasse
+                              <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
+                                1. Invitation &amp; Code de la chasse
                               </div>
                               <div className="text-lg font-black tracking-wider">#{sessionInfo.pin}</div>
                             </div>
                             <button
                               type="button"
                               onClick={() =>
-                                showToast(`📋 Lien d'invitation https://tayaut.app/j/${sessionInfo.pin} copié !`)
+                                showToast(`📋 Lien d'invitation https://halaou.app/j/${sessionInfo.pin} copié !`)
                               }
                               className={`min-h-[42px] px-3 rounded-xl border font-black text-[11px] ${ui.cardAlt}`}
                             >
@@ -8754,16 +9496,16 @@ export default function App() {
                             </button>
                           </div>
                           <div className={`px-2.5 py-2 rounded-xl border font-mono text-[11px] truncate ${ui.cardAlt}`}>
-                            https://tayaut.app/j/{sessionInfo.pin}
+                            https://halaou.app/j/{sessionInfo.pin}
                           </div>
                           <button
                             type="button"
                             onClick={() => {
-                              const inviteText = `🦌 Rejoins la chasse « ${sessionInfo.name} » sur TAYAUT! :\n👉 https://tayaut.app/j/${sessionInfo.pin}\nCode chasse : #${sessionInfo.pin}`;
+                              const inviteText = `🦌 Rejoins la chasse « ${sessionInfo.name} » sur Halaou :\n👉 https://halaou.app/j/${sessionInfo.pin}\nCode chasse : #${sessionInfo.pin}`;
                               if (navigator.clipboard && navigator.clipboard.writeText) {
                                 navigator.clipboard.writeText(inviteText).catch(() => {});
                               }
-                              showToast(`💬 Invitation WhatsApp / SMS prête (https://tayaut.app/j/${sessionInfo.pin}) !`);
+                              showToast(`💬 Invitation WhatsApp / SMS prête (https://halaou.app/j/${sessionInfo.pin}) !`);
                             }}
                             className={`w-full min-h-[46px] py-2.5 px-3 text-xs ${ui.primaryBtn}`}
                           >
@@ -8784,12 +9526,94 @@ export default function App() {
                           </div>
                         </div>
 
-                        {/* P2P PROXIMITY BROADCAST */}
+                        {/* 2. VOTRE PLACE POUR CETTE BATTUE (ADR-022 CHEF PLACEMENT NUDGE) */}
+                        {chefInTraque || chefHasPost ? (
+                          <div
+                            className={`rounded-2xl border p-3 flex items-center justify-between gap-2 ${ui.card} ${
+                              chefInTraque || isMyPostGpsLocked
+                                ? isDark
+                                  ? 'border-emerald-500/70'
+                                  : 'border-emerald-700'
+                                : ''
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div
+                                className={`text-[11px] font-black uppercase ${
+                                  chefInTraque || isMyPostGpsLocked ? ui.textGreen : ui.textAmber
+                                }`}
+                              >
+                                2. Votre place pour cette battue
+                              </div>
+                              <div className="text-xs font-black truncate">
+                                {chefInTraque
+                                  ? '🐕 Votre place : Dans la traque'
+                                  : isMyPostGpsLocked
+                                  ? `🟢 Votre poste : Poste #${sessionInfo.postNumber} • Confirmé`
+                                  : `🟠 Votre poste : Poste #${sessionInfo.postNumber} • À confirmer`}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab('POSTE')}
+                              className={`min-h-[40px] px-3 rounded-xl border font-black text-[11px] shrink-0 ${ui.cardAlt}`}
+                            >
+                              {chefInTraque || isMyPostGpsLocked ? 'Voir →' : 'Confirmer →'}
+                            </button>
+                          </div>
+                        ) : (
+                          <div className={`rounded-2xl border-2 border-[#FF5500]/75 p-3 space-y-2 ${ui.card}`}>
+                            <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
+                              2. Votre place pour cette battue
+                            </div>
+                            <div className="text-xs font-black">
+                              Code partagé ? Pensez à prendre votre poste
+                            </div>
+                            <div className={`text-[11px] leading-snug ${ui.muted}`}>
+                              {posts.length > 0
+                                ? 'Choisissez votre poste pour activer vos angles 30° et vos voisins, ou passez dans la traque.'
+                                : 'Aucun poste tracé pour le moment : placez vos postes ou passez dans la traque.'}
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 pt-0.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (posts.length > 0) {
+                                    setActiveTab('POSTE');
+                                    setPosteSelectorOpen(true);
+                                  } else {
+                                    setWizardReturnScreen('IN_SESSION');
+                                    setCreateStep(3);
+                                    setAppScreen('CREATE');
+                                  }
+                                }}
+                                className={`min-h-[44px] py-2 px-2.5 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-[11px] border-2 ${
+                                  isDark ? 'border-white' : 'border-[#0B120E]'
+                                }`}
+                              >
+                                {posts.length > 0 ? '🎯 Choisir mon poste →' : '🗺️ Placer des postes →'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSimRole('RABATTEUR');
+                                  setActiveTab('POSTE');
+                                  showToast('🐕 Vous passez dans la traque pour cette battue.');
+                                }}
+                                className={`min-h-[44px] py-2 px-2.5 rounded-xl border font-black text-[11px] ${ui.cardAlt}`}
+                              >
+                                🐕 Aller dans la traque
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* 3. P2P PROXIMITY BROADCAST */}
                         <div className={`rounded-2xl border-2 ${p2pRelayActive ? 'border-emerald-600' : isDark ? 'border-[#264232]' : 'border-[#CFD8D0]'} p-3 space-y-2.5 ${ui.card}`}>
                           <div className="flex items-center justify-between gap-2">
                             <div>
                               <span className={`text-[11px] font-black uppercase ${isDark ? 'text-emerald-400' : 'text-emerald-800'}`}>
-                                2. Cartes IGN &amp; Tirs côte à côte (Sans réseau)
+                                3. Cartes IGN &amp; Tirs côte à côte (Sans réseau)
                               </span>
                               <h3 className="text-xs font-black">
                                 {p2pRelayActive
@@ -8823,10 +9647,14 @@ export default function App() {
                           </button>
                         </div>
 
-                        {/* TWO-STEP QR ROUNDTRIP FOR TOTAL DEAD-ZONE CONVERGENCE */}
-                        <div className={`rounded-2xl border-2 border-[#FF5500]/75 p-3 space-y-2 ${ui.card}`}>
-                          <div className="text-[11px] font-black uppercase text-[#FF5500]">
-                            3. Bilan Zone Blanche par QR Code (Aller-Retour)
+                        {/* 4. TWO-STEP QR ROUNDTRIP FOR TOTAL DEAD-ZONE CONVERGENCE */}
+                        <div
+                          className={`rounded-2xl p-3 space-y-2 ${ui.card} ${
+                            highlightQrCard ? 'border-2 border-[#FF5500]' : 'border'
+                          }`}
+                        >
+                          <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
+                            4. Bilan Zone Blanche par QR Code (Aller-Retour)
                           </div>
                           <div className={`text-[11px] leading-snug ${ui.muted}`}>
                             En l&apos;absence totale de 4G et de relais côte à côte, récoltez d&apos;abord les tirs puis affichez votre QR Bilan consolidé à l&apos;équipe :
@@ -8841,7 +9669,7 @@ export default function App() {
                             }`}
                           >
                             <span>📷 1. Scanner les QR des chasseurs</span>
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FF5500] text-white text-[11px] shrink-0">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#FF5500] text-[#0B120E] text-[11px] shrink-0">
                               Rafale ({qrScannedHunters.length}/{posts.filter((p) => p.occupants?.length > 0).length})
                             </span>
                           </button>
@@ -8860,7 +9688,8 @@ export default function App() {
                           </button>
                         </div>
                       </div>
-                    )}
+                      );
+                    })()}
                   </div>
                 );
               })()}
@@ -8896,7 +9725,7 @@ export default function App() {
                     <>
                       {/* 1. AFFICHAGE, SILENCE DE POSTE & VERROUILLAGE POCHE */}
                       <div className={`rounded-2xl border p-3 space-y-2.5 ${ui.card}`}>
-                        <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                        <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                           1. Affichage terrain, Silence &amp; Poche
                         </div>
                         <div className="grid grid-cols-2 gap-2">
@@ -8911,7 +9740,7 @@ export default function App() {
                           <button
                             onClick={() => setTheme('light')}
                             className={`min-h-[44px] py-2 px-2 rounded-xl font-black text-xs border-2 leading-tight ${
-                              !isDark ? 'bg-[#FF5500] text-white border-[#1F5E3B]' : ui.cardAlt
+                              !isDark ? 'bg-[#FF5500] text-[#0B120E] border-[#1F5E3B]' : ui.cardAlt
                             }`}
                           >
                             ☀️ Clair Plein Soleil
@@ -8973,12 +9802,12 @@ export default function App() {
 
                       {/* 2. MODE DECLARATION DE TIR */}
                       <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
-                        <div className="text-[11px] font-black uppercase text-[#FF5500]">2. Mode Déclaration de Tir</div>
+                        <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>2. Mode Déclaration de Tir</div>
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             onClick={() => setUxShotMode('HUD_1_SCREEN')}
                             className={`min-h-[44px] py-2 px-2 rounded-xl font-black text-[11px] border-2 leading-tight ${
-                              uxShotMode === 'HUD_1_SCREEN' ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                              uxShotMode === 'HUD_1_SCREEN' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                             }`}
                           >
                             Mode Direct (Viseur photo)
@@ -8986,7 +9815,7 @@ export default function App() {
                           <button
                             onClick={() => setUxShotMode('GUIDED_2_STEP')}
                             className={`min-h-[44px] py-2 px-2 rounded-xl font-black text-[11px] border-2 leading-tight ${
-                              uxShotMode === 'GUIDED_2_STEP' ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                              uxShotMode === 'GUIDED_2_STEP' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                             }`}
                           >
                             Mode Guidé (2 étapes)
@@ -9016,7 +9845,7 @@ export default function App() {
                                     showToast(`🔫 Calibre « ${cal} » enregistré pour vos prochains tirs.`);
                                   }}
                                   className={`px-2.5 py-1.5 rounded-lg border font-black text-[11px] ${
-                                    active ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                                    active ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                                   }`}
                                 >
                                   {cal}
@@ -9059,7 +9888,7 @@ export default function App() {
                       <div className={`rounded-2xl border-2 ${mapsDownloaded ? 'border-emerald-600/80' : 'border-red-500'} p-3 space-y-2.5 ${ui.card}`}>
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                            <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                               1. Cartes du secteur (+300 m)
                             </span>
                             <h3 className="text-xs font-black">
@@ -9101,12 +9930,12 @@ export default function App() {
                           <button
                             onClick={() => startIgnDownload('4G_DOWNLOADING')}
                             className={`w-full min-h-[48px] py-2.5 px-3 rounded-xl border-2 font-black text-xs flex items-center justify-between gap-2 text-left ${
-                              mapsDownloaded ? ui.cardAlt : 'bg-[#FF5500] text-white border-white shadow'
+                              mapsDownloaded ? ui.cardAlt : 'bg-[#FF5500] text-[#0B120E] border-white shadow'
                             }`}
                           >
                             <div className="leading-tight">
                               <div>📥 {mapsDownloaded ? 'Mettre à jour la carte complète (14,2 Mo)' : 'Télécharger la carte complète (14,2 Mo)'}</div>
-                              <div className={`text-[11px] font-bold ${mapsDownloaded ? ui.muted : 'text-white/90'}`}>
+                              <div className={`text-[11px] font-bold ${mapsDownloaded ? ui.muted : 'text-[#0B120E]/85'}`}>
                                 Carte IGN + Photo satellite HD + Forêts ONF
                               </div>
                             </div>
@@ -9158,7 +9987,7 @@ export default function App() {
                       <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                            <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                               2. Partage entre chasseurs proches
                             </span>
                             <div className="text-xs font-black">
@@ -9189,7 +10018,7 @@ export default function App() {
                       <div className={`rounded-2xl border p-3 space-y-2 ${ui.card}`}>
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <span className="text-[11px] font-black uppercase text-[#FF5500]">
+                            <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                               3. Sauvegarde Serveur (4G / Wi-Fi)
                             </span>
                             <div className="text-xs font-black">
@@ -9278,7 +10107,7 @@ export default function App() {
               <div className="px-1.5 flex items-center justify-center shrink-0">
                 <button
                   onClick={() => openShotWizard()}
-                  className="px-5 h-12 rounded-full bg-[#FF5500] hover:bg-[#FF6214] text-white font-black border-2 border-white ring-4 ring-[#FF5500]/90 shadow-xl flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                  className="px-5 h-12 rounded-full bg-[#FF5500] hover:bg-[#FF6214] text-[#0B120E] font-black border-2 border-white ring-4 ring-[#FF5500]/90 shadow-xl flex items-center justify-center gap-1.5 active:scale-95 transition-all"
                 >
                   <IconTarget />
                   <span className="text-sm font-black tracking-wider">+ TIR</span>
@@ -9361,7 +10190,7 @@ export default function App() {
                 ) : (
                   <TayautStagLogo size={24} />
                 )}
-                <span className="px-2.5 py-1 rounded-full bg-[#FF5500] text-white text-[11px] font-black border border-white/50 truncate">
+                <span className="px-2.5 py-1 rounded-full bg-[#FF5500] text-[#0B120E] text-[11px] font-black border border-white/50 truncate">
                   {editingShotId
                     ? '✏️ MODIFIER TIR'
                     : isProxyShot
@@ -9412,7 +10241,7 @@ export default function App() {
                         <button
                           onClick={() => setDraftIsFromLockedPost(false)}
                           className={`px-3 min-h-[36px] rounded-full font-black text-[11px] border ${
-                            !draftIsFromLockedPost ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                            !draftIsFromLockedPost ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                           }`}
                         >
                           🚶 Hors-poste GPS
@@ -9432,7 +10261,7 @@ export default function App() {
                             draftSpecies === sp.id
                               ? sp.isClosed
                                 ? 'bg-red-700 text-white border-white'
-                                : 'bg-[#FF5500] text-white border-white'
+                                : 'bg-[#FF5500] text-[#0B120E] border-white'
                               : sp.isClosed
                               ? `border-red-500/80 ${ui.card}`
                               : ui.card
@@ -9461,7 +10290,50 @@ export default function App() {
                           {draftSpecies === sp.id && <span className="font-black">✓</span>}
                         </button>
                       ))}
+                      <button
+                        type="button"
+                        onClick={() => setShotCustomSpeciesOpen((v) => !v)}
+                        className={`p-2.5 rounded-2xl border-2 text-left flex items-center justify-between gap-1 ${
+                          !harvestTally.rows.some((r) => r.id === draftSpecies)
+                            ? 'bg-[#FF5500] text-[#0B120E] border-white'
+                            : ui.cardAlt
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-black truncate">
+                            {!harvestTally.rows.some((r) => r.id === draftSpecies)
+                              ? `🎯 ${getSpeciesMeta(draftSpecies).label}`
+                              : '+ Autre gibier'}
+                          </div>
+                          <div className="text-[11px] font-bold opacity-85">Hors plan de chasse</div>
+                        </div>
+                        <span className="font-black">{shotCustomSpeciesOpen ? '▴' : '+'}</span>
+                      </button>
                     </div>
+                    {shotCustomSpeciesOpen && (
+                      <div className="mt-1.5 flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={shotCustomSpeciesInput}
+                          onChange={(e) => setShotCustomSpeciesInput(e.target.value)}
+                          placeholder="Ex : Renard, Daim, Mouflon..."
+                          className={`flex-1 px-2.5 py-2 rounded-xl border text-xs font-bold ${ui.cardAlt}`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const clean = shotCustomSpeciesInput.trim();
+                            if (!clean) return;
+                            setDraftSpecies(clean);
+                            setShotCustomSpeciesInput('');
+                            setShotCustomSpeciesOpen(false);
+                          }}
+                          className="px-3 min-h-[38px] rounded-xl bg-[#FF5500] text-[#0B120E] border border-white font-black text-xs shrink-0"
+                        >
+                          OK
+                        </button>
+                      </div>
+                    )}
                     {harvestTally.rows.find((r) => r.id === draftSpecies)?.isClosed && (
                       <div className="mt-1.5 p-2 rounded-xl bg-red-600 text-white text-[11px] font-black">
                         ⚠️ Attention : cette espèce est FERMÉE sur le plan de chasse. Vérifiez avant de valider.
@@ -9495,7 +10367,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setDraftBulletsCount((c) => Math.min(30, (Number(c) || 1) + 1))}
-                        className="w-10 h-10 rounded-xl bg-[#FF5500] text-white font-black text-base"
+                        className="w-10 h-10 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-base"
                         aria-label="Ajouter une balle"
                       >
                         +
@@ -9527,7 +10399,7 @@ export default function App() {
                           key={d.id}
                           onClick={() => selectDistanceBucket(d.id)}
                           className={`min-h-[44px] py-2.5 rounded-2xl font-black text-xs border-2 ${
-                            draftDistance === d.id ? 'bg-[#FF5500] text-white border-white' : ui.card
+                            draftDistance === d.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                           }`}
                         >
                           {d.label}
@@ -9543,14 +10415,25 @@ export default function App() {
               </div>
             )}
 
-            {/* STAGE 2 : CAMERA VIEWFINDER WITH MAGNETIC BARREL / MAGSAFE DETECTOR */}
-            {(wizardStage === 'CAMERA_IMPACT' || wizardStage === 'CAMERA_FLIGHT') && (
+            {/* STAGE 2 : CAMERA VIEWFINDER WITH MAGNETIC BARREL / MAGSAFE DETECTOR + LIVE ORIENTATION SAFETY */}
+            {(wizardStage === 'CAMERA_IMPACT' || wizardStage === 'CAMERA_FLIGHT') && (() => {
+              const camSectors30 = computePostSafety30Sectors(activeOriginPostObj, posts, enceintePoints);
+              const camDangerSectors = computePostDangerSectors(activeOriginPostObj, visiblePois, 300);
+              const camRedCheck =
+                wizardStage === 'CAMERA_IMPACT' && magnetometerState === 'NOMINAL'
+                  ? isAzimuthInsideRed30(liveAzimuth, camSectors30, shootingDirectionRule, camDangerSectors)
+                  : { inRed: false, kind: null, reason: '' };
+              const camIsDangerRed = magnetometerState === 'ANOMALY' || camRedCheck.inRed;
+
+              return (
               <div className="p-2.5 flex-1 flex flex-col justify-between space-y-2 overflow-y-auto">
                 <div
-                  className={`p-2.5 rounded-2xl border-2 text-white shadow-md shrink-0 ${
-                    wizardStage === 'CAMERA_IMPACT'
-                      ? 'bg-[#FF5500] border-white'
-                      : 'bg-[#1F5E3B] border-emerald-300'
+                  className={`p-2.5 rounded-2xl border-2 shadow-md shrink-0 ${
+                    camRedCheck.inRed
+                      ? 'bg-red-700 text-white border-white'
+                      : wizardStage === 'CAMERA_IMPACT'
+                      ? (isDark ? 'bg-[#FF5500] text-[#0B120E] border-white' : 'bg-[#FF5500] text-[#0B120E] border-[#0B120E]')
+                      : 'bg-[#1F5E3B] text-white border-emerald-300'
                   }`}
                 >
                   <div className="text-xs font-black tracking-tight">
@@ -9579,7 +10462,7 @@ export default function App() {
                     cameraDragStartRef.current = null;
                   }}
                   className={`relative w-full flex-1 min-h-[175px] rounded-2xl overflow-hidden border-2 bg-[#101D15] cursor-ew-resize select-none ${
-                    magnetometerState === 'ANOMALY'
+                    camIsDangerRed
                       ? 'border-red-500'
                       : magnetometerState === 'UNAVAILABLE'
                       ? 'border-amber-400'
@@ -9589,15 +10472,15 @@ export default function App() {
                   }`}
                 >
                   <svg viewBox="0 0 400 260" className="w-full h-full">
-                    <rect width="400" height="260" fill="#132219" />
-                    <polygon points="0,145 400,145 400,260 0,260" fill="#1C2C21" />
+                    <rect width="400" height="260" fill={camRedCheck.inRed ? '#2D0909' : '#132219'} />
+                    <polygon points="0,145 400,145 400,260 0,260" fill={camRedCheck.inRed ? '#3F0D0D' : '#1C2C21'} />
                     <polygon points="165,145 235,145 320,260 80,260" fill="#2B251D" />
                     <circle
                       cx="200"
                       cy="135"
                       r="36"
                       stroke={
-                        magnetometerState === 'ANOMALY'
+                        camIsDangerRed
                           ? '#EF4444'
                           : magnetometerState === 'UNAVAILABLE'
                           ? '#F59E0B'
@@ -9611,7 +10494,7 @@ export default function App() {
                       cy="135"
                       r="5"
                       fill={
-                        magnetometerState === 'ANOMALY'
+                        camIsDangerRed
                           ? '#EF4444'
                           : magnetometerState === 'UNAVAILABLE'
                           ? '#F59E0B'
@@ -9622,7 +10505,13 @@ export default function App() {
 
                   {/* TOP CAMERA HUD : AZIMUTH & 3-STATE MAGNETOMETER */}
                   <div className="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
-                    <div className="bg-black/85 text-white px-2.5 py-1 rounded-xl border border-white/20 font-mono font-black text-[11px]">
+                    <div
+                      className={`px-2.5 py-1 rounded-xl border font-mono font-black text-[11px] ${
+                        camRedCheck.inRed
+                          ? 'bg-red-700/95 text-white border-white'
+                          : 'bg-black/85 text-white border-white/20'
+                      }`}
+                    >
                       {magnetometerState === 'UNAVAILABLE'
                         ? `📐 Direction manuelle ${liveAzimuth}°`
                         : `🧭 ${liveAzimuth}° ${getCardinal(liveAzimuth)}`}
@@ -9649,11 +10538,15 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* HIGH-CONTRAST MAGNETIC INTERFERENCE / NO-SENSOR BANNER */}
+                  {/* HIGH-CONTRAST MAGNETIC INTERFERENCE / ORIENTATION DANGER / NO-SENSOR BANNER */}
                   <div className="absolute bottom-2 left-2 right-2 pointer-events-none">
                     {magnetometerState === 'ANOMALY' ? (
                       <div className="bg-red-600/95 text-white text-[11px] font-black p-2 rounded-xl border border-white text-center shadow-lg">
                         ⚠️ Boussole perturbée par le métal (canon proche). Éloignez le téléphone ou ajustez sur la carte à l&apos;étape suivante.
+                      </div>
+                    ) : camRedCheck.inRed ? (
+                      <div className="bg-red-600/95 text-white text-[11px] font-black p-2 rounded-xl border-2 border-white text-center shadow-lg">
+                        {camRedCheck.reason}
                       </div>
                     ) : magnetometerState === 'UNAVAILABLE' ? (
                       <div className="bg-slate-900/95 text-amber-200 text-[11px] font-black p-2 rounded-xl border border-amber-400/70 text-center shadow-lg">
@@ -9685,7 +10578,7 @@ export default function App() {
                           type="button"
                           onClick={() => setDraftIsFromLockedPost(false)}
                           className={`min-h-[36px] py-1 px-2 rounded-full font-black text-[11px] border ${
-                            !draftIsFromLockedPost ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                            !draftIsFromLockedPost ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                           }`}
                         >
                           🚶 Hors-poste GPS
@@ -9701,7 +10594,7 @@ export default function App() {
                             type="button"
                             onClick={() => selectDistanceBucket(d.id)}
                             className={`px-2.5 min-h-[36px] rounded-full font-black text-[11px] border ${
-                              draftDistance === d.id ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                              draftDistance === d.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                             }`}
                           >
                             {d.short}
@@ -9727,7 +10620,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setDraftBulletsCount((c) => c + 1)}
-                          className="w-9 h-9 rounded-xl bg-[#FF5500] text-white font-black text-sm"
+                          className="w-9 h-9 rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-sm"
                           aria-label="Ajouter une balle"
                         >
                           +
@@ -9745,7 +10638,7 @@ export default function App() {
                             draftSpecies === sp.id
                               ? sp.isClosed
                                 ? 'bg-red-700 text-white border-white'
-                                : 'bg-[#FF5500] text-white border-white'
+                                : 'bg-[#FF5500] text-[#0B120E] border-white'
                               : sp.isClosed
                               ? `border-red-500 ${ui.cardAlt}`
                               : ui.cardAlt
@@ -9758,7 +10651,46 @@ export default function App() {
                           )}
                         </button>
                       ))}
+                      <button
+                        type="button"
+                        onClick={() => setShotCustomSpeciesOpen((v) => !v)}
+                        className={`px-2.5 min-h-[36px] rounded-full font-black text-[11px] border-2 shrink-0 flex items-center gap-1 ${
+                          !harvestTally.rows.some((r) => r.id === draftSpecies)
+                            ? 'bg-[#FF5500] text-[#0B120E] border-white'
+                            : ui.cardAlt
+                        }`}
+                      >
+                        <span>
+                          {!harvestTally.rows.some((r) => r.id === draftSpecies)
+                            ? `🎯 ${getSpeciesMeta(draftSpecies).label}`
+                            : '+ Autre gibier'}
+                        </span>
+                      </button>
                     </div>
+                    {shotCustomSpeciesOpen && (
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={shotCustomSpeciesInput}
+                          onChange={(e) => setShotCustomSpeciesInput(e.target.value)}
+                          placeholder="Ex : Renard, Daim, Mouflon..."
+                          className={`flex-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold ${ui.cardAlt}`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const clean = shotCustomSpeciesInput.trim();
+                            if (!clean) return;
+                            setDraftSpecies(clean);
+                            setShotCustomSpeciesInput('');
+                            setShotCustomSpeciesOpen(false);
+                          }}
+                          className="px-3 min-h-[36px] rounded-xl bg-[#FF5500] text-[#0B120E] border border-white font-black text-xs shrink-0"
+                        >
+                          OK
+                        </button>
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-3 gap-1.5">
                       {OUTCOME_LIST.map((o) => (
@@ -9844,14 +10776,21 @@ export default function App() {
                   </div>
                 )}
               </div>
-            )}
+            );
+            })()}
 
             {/* ===============================================================
                 STAGE 3 : CONE_ADJUST WITH DYNAMIC 30° SAFETY WEDGES & PINNED FOOTER CTA
             =============================================================== */}
             {wizardStage === 'CONE_ADJUST' && (() => {
               const myPostSectors30 = computePostSafety30Sectors(activeOriginPostObj, posts, enceintePoints);
-              const shotRed30Check = isAzimuthInsideRed30(capturedImpactAzimuth, myPostSectors30, shootingDirectionRule);
+              const myPostDangerSectors = computePostDangerSectors(activeOriginPostObj, visiblePois, 300);
+              const shotRed30Check = isAzimuthInsideRed30(
+                capturedImpactAzimuth,
+                myPostSectors30,
+                shootingDirectionRule,
+                myPostDangerSectors
+              );
               const inwardMidAz = (myPostSectors30.outwardAz + 180) % 360;
               const inwardLabelPt = polarToCartesian(180, 195, 76, inwardMidAz);
               const labelCcw30 = polarToCartesian(180, 195, 92, myPostSectors30.ccwMidAz);
@@ -10048,6 +10987,41 @@ export default function App() {
                             strokeWidth="1.6"
                             strokeDasharray="4 3"
                           />
+                          {myPostDangerSectors.map((ds) => {
+                            const dLabelPt = polarToCartesian(180, 195, 118, ds.bearing);
+                            return (
+                              <g key={`cone-danger-${ds.id}`}>
+                                <path
+                                  d={describeSvgWedge(180, 195, 152, ds.startAz, ds.endAz)}
+                                  fill="#DC2626"
+                                  fillOpacity="0.30"
+                                  stroke="#F59E0B"
+                                  strokeWidth="1.8"
+                                  strokeDasharray="3 2"
+                                />
+                                <rect
+                                  x={dLabelPt.x - 42}
+                                  y={dLabelPt.y - 6.5}
+                                  width="84"
+                                  height="13"
+                                  rx="4"
+                                  fill="#7F1D1D"
+                                  stroke="#FBBF24"
+                                  strokeWidth="1"
+                                />
+                                <text
+                                  x={dLabelPt.x}
+                                  y={dLabelPt.y + 2.5}
+                                  textAnchor="middle"
+                                  fill="#FEF3C7"
+                                  fontSize="6.4"
+                                  fontWeight="900"
+                                >
+                                  ⛔ DANGER : {ds.label}
+                                </text>
+                              </g>
+                            );
+                          })}
                           <rect x={labelCcw30.x - 28} y={labelCcw30.y - 6} width="56" height="12" rx="4" fill="#450A0A" stroke="#F87171" strokeWidth="1" />
                           <text x={labelCcw30.x} y={labelCcw30.y + 2.5} textAnchor="middle" fill="#FECACA" fontSize="6.5" fontWeight="900">
                             ⛔ 30° VOISIN
@@ -10202,7 +11176,7 @@ export default function App() {
                               draftSpecies === sp.id
                                 ? sp.isClosed
                                   ? 'bg-red-700 text-white border-white'
-                                  : 'bg-[#FF5500] text-white border-white'
+                                  : 'bg-[#FF5500] text-[#0B120E] border-white'
                                 : ui.cardAlt
                             }`}
                           >
@@ -10225,7 +11199,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setDraftBulletsCount((c) => Math.min(30, (Number(c) || 1) + 1))}
-                          className="w-8 h-8 rounded-lg bg-[#FF5500] text-white font-black text-xs"
+                          className="w-8 h-8 rounded-lg bg-[#FF5500] text-[#0B120E] font-black text-xs"
                           aria-label="Ajouter une balle"
                         >
                           +
@@ -10233,7 +11207,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* ROW 0 : COMPACT 3-COL OUTCOMES */}
+                    {/* ROW 0 : COMPACT 3-COL OUTCOMES (NUDGE AUTO-OPEN NOTES ON BLESSE) */}
                     <div className="grid grid-cols-3 gap-1.5">
                       {OUTCOME_LIST.map((o) => {
                         const active = draftOutcome === o.id;
@@ -10249,6 +11223,8 @@ export default function App() {
                                 if (capturedFlightAzimuth === null) {
                                   setCapturedFlightAzimuth((capturedImpactAzimuth + 25) % 360);
                                 }
+                              } else {
+                                setShowConeNotes(Boolean(draftNotes.trim()));
                               }
                             }}
                             className={`min-h-[38px] px-2 rounded-xl border font-black text-[11px] truncate ${
@@ -10262,29 +11238,64 @@ export default function App() {
                       })}
                     </div>
 
-                    {/* ROW 1 : 1-LINE SUMMARY + [AJUSTER ▾] ACCORDION (PROPOSITION A DECLUTTER!) */}
-                    <div className={`rounded-2xl border p-2.5 space-y-2 ${ui.cardAlt}`}>
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="text-[11px] font-black truncate">
-                          {getSpeciesMeta(draftSpecies).icon} {getSpeciesMeta(draftSpecies).label} • {draftBulletsCount}b •{' '}
-                          <span className="font-mono text-[#FF5500]">
-                            ~{draftDistanceMeters}m ({capturedImpactAzimuth}°)
-                          </span>
-                          {capturedFlightAzimuth !== null && (
-                            <span className={`font-mono ${ui.textGreen}`}> ➔ Fuite {capturedFlightAzimuth}°</span>
-                          )}
-                        </div>
+                    {/* ROW 1 : DISTINCT CAMERA ACTION (NAVIGATES TO CAMERA ➔ — NEVER AN ACCORDION ▾) */}
+                    {isProxyShot && !proxyPhotoAccordionOpen ? (
+                      <button
+                        type="button"
+                        onClick={() => setProxyPhotoAccordionOpen(true)}
+                        className={`w-full min-h-[40px] py-2 px-3 rounded-2xl border border-dashed text-[11px] font-bold flex items-center justify-between gap-2 ${ui.cardAlt} ${ui.muted}`}
+                      >
+                        <span>📷 Sur place au poste avec le tireur ? Joindre une photo</span>
+                        <span className={`${ui.textAccent} font-black shrink-0`}>Ouvrir ➔</span>
+                      </button>
+                    ) : (
+                      <div className={draftOutcome === 'BLESSE' ? 'grid grid-cols-2 gap-1.5' : 'grid grid-cols-1'}>
                         <button
                           type="button"
-                          onClick={() => setConeFineAdjustOpen((v) => !v)}
-                          className={`px-2.5 py-1 rounded-lg border font-black text-[11px] shrink-0 ${ui.card}`}
+                          onClick={() => setWizardStage('CAMERA_IMPACT')}
+                          className={`min-h-[42px] px-3 py-2 rounded-2xl border-2 border-dashed border-[#FF5500]/60 flex items-center justify-between gap-1.5 text-[11px] font-black ${ui.card}`}
                         >
-                          {coneFineAdjustOpen ? 'Fermer ▴' : 'Ajuster ▾'}
+                          <span className="truncate">{impactPhotoTaken ? '📷 Photo Impact ✓' : '📷 Photo Impact'}</span>
+                          <span className="px-2 py-0.5 rounded-lg bg-[#FF5500] text-[#0B120E] text-[10px] font-black shrink-0">
+                            {impactPhotoTaken ? 'Refaire ➔' : 'Prendre ➔'}
+                          </span>
                         </button>
+                        {draftOutcome === 'BLESSE' && (
+                          <button
+                            type="button"
+                            onClick={() => setWizardStage('CAMERA_FLIGHT')}
+                            className={`min-h-[42px] px-3 py-2 rounded-2xl border-2 border-dashed border-[#FF5500]/60 flex items-center justify-between gap-1.5 text-[11px] font-black ${ui.card}`}
+                          >
+                            <span className="truncate">{flightPhotoTaken ? '📷 Photo Fuite ✓' : '📷 Photo Fuite (2/2)'}</span>
+                            <span className="px-2 py-0.5 rounded-lg bg-[#FF5500] text-[#0B120E] text-[10px] font-black shrink-0">
+                              {flightPhotoTaken ? 'Refaire ➔' : 'Prendre ➔'}
+                            </span>
+                          </button>
+                        )}
                       </div>
+                    )}
+
+                    {/* ROW 2 : UNIFORM ACCORDION 1 — DISTANCE & ANGLES */}
+                    <div className={`rounded-2xl border ${ui.cardAlt}`}>
+                      <button
+                        type="button"
+                        onClick={() => setConeFineAdjustOpen((v) => !v)}
+                        className="w-full min-h-[44px] px-3 py-2 flex items-center justify-between gap-2 text-left"
+                      >
+                        <span className="text-[11px] font-black shrink-0">📐 Distance &amp; angles</span>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className={`font-mono font-black text-[11px] ${ui.textAccent} truncate`}>
+                            ~{draftDistanceMeters} m • {capturedImpactAzimuth}°
+                            {capturedFlightAzimuth !== null ? ` ➔ ${capturedFlightAzimuth}°` : ''}
+                          </span>
+                          <span className={`w-6 h-6 rounded-lg border flex items-center justify-center text-[11px] font-black shrink-0 ${ui.card}`}>
+                            {coneFineAdjustOpen ? '▴' : '▾'}
+                          </span>
+                        </div>
+                      </button>
 
                       {coneFineAdjustOpen && (
-                        <div className="pt-2 border-t border-black/15 space-y-2">
+                        <div className="px-3 pb-3 pt-2 border-t border-black/15 space-y-2">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between gap-1.5">
                               <div className="flex items-center gap-1">
@@ -10294,7 +11305,7 @@ export default function App() {
                                     type="button"
                                     onClick={() => selectDistanceBucket(d.id)}
                                     className={`px-2 py-1 rounded-lg font-black text-[11px] border ${
-                                      draftDistance === d.id ? 'bg-[#FF5500] text-white border-white' : ui.card
+                                      draftDistance === d.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                                     }`}
                                   >
                                     {d.short}
@@ -10333,7 +11344,7 @@ export default function App() {
                           </div>
 
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[11px] font-black text-[#FF5500] w-16 shrink-0">🧭 Impact</span>
+                            <span className={`text-[11px] font-black ${ui.textAccent} w-16 shrink-0`}>🧭 Impact</span>
                             <button
                               type="button"
                               onClick={() => setCapturedImpactAzimuth((a) => (a - 5 + 360) % 360)}
@@ -10403,51 +11414,22 @@ export default function App() {
                       )}
                     </div>
 
-                    {/* ROW 2 : PHOTO PROOFS (COLLAPSED BY DEFAULT FOR THIRD-PARTY PROXY SHOTS) */}
-                    {isProxyShot && !proxyPhotoAccordionOpen ? (
-                      <button
-                        type="button"
-                        onClick={() => setProxyPhotoAccordionOpen(true)}
-                        className={`w-full py-1.5 px-2.5 rounded-xl border text-[11px] font-bold text-left ${ui.cardAlt} ${ui.muted}`}
-                      >
-                        📷 Sur place au poste avec le tireur ? Joindre une photo ▾
-                      </button>
-                    ) : (
-                      <div className={draftOutcome === 'BLESSE' ? 'grid grid-cols-2 gap-1.5' : 'grid grid-cols-1'}>
-                        <button
-                          type="button"
-                          onClick={() => setWizardStage('CAMERA_IMPACT')}
-                          className={`min-h-[42px] px-2.5 py-2 rounded-xl border flex items-center justify-between gap-1 text-[11px] font-black ${ui.cardAlt}`}
-                        >
-                          <span className="truncate">{impactPhotoTaken ? '📷 Impact OK' : '📷 Photo Impact'}</span>
-                          <span className="text-[#FF5500] shrink-0">{impactPhotoTaken ? 'Reprendre' : 'Prendre'}</span>
-                        </button>
-                        {draftOutcome === 'BLESSE' && (
-                          <button
-                            type="button"
-                            onClick={() => setWizardStage('CAMERA_FLIGHT')}
-                            className={`min-h-[42px] px-2.5 py-2 rounded-xl border flex items-center justify-between gap-1 text-[11px] font-black ${ui.cardAlt}`}
-                          >
-                            <span className="truncate">{flightPhotoTaken ? '📷 Fuite OK' : '📷 Photo Fuite (2/2)'}</span>
-                            <span className="text-[#FF5500] shrink-0">{flightPhotoTaken ? 'Reprendre' : 'Prendre'}</span>
-                          </button>
-                        )}
-                      </div>
-                    )}
-
-                    {/* ROW 4 : PROMINENT NOTES & UNUCR CLUES (OPEN BY DEFAULT ABOVE CALIBER) */}
+                    {/* ROW 3 : UNIFORM ACCORDION 2 — INDICES & NOTES (AUTO-OPEN ONLY ON BLESSE) */}
                     <div className={`rounded-2xl border ${ui.cardAlt}`}>
                       <button
                         type="button"
                         onClick={() => setShowConeNotes((v) => !v)}
-                        className="w-full px-3 py-2.5 flex items-center justify-between text-left"
+                        className="w-full min-h-[44px] px-3 py-2 flex items-center justify-between gap-2 text-left"
                       >
-                        <span className="text-[11px] font-black uppercase text-[#FF5500]">
-                          📝 Indices terrain &amp; notes UNUCR {draftNotes ? '✓' : ''}
-                        </span>
-                        <span className={`text-[11px] font-black ${ui.muted}`}>
-                          {showConeNotes ? 'Masquer ▴' : 'Ouvrir ▾'}
-                        </span>
+                        <span className="text-[11px] font-black shrink-0">📝 Indices &amp; notes</span>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className={`text-[11px] font-bold truncate ${draftNotes.trim() ? ui.textGreen : ui.muted}`}>
+                            {draftNotes.trim() ? 'Renseigné ✓' : 'Aucun'}
+                          </span>
+                          <span className={`w-6 h-6 rounded-lg border flex items-center justify-center text-[11px] font-black shrink-0 ${ui.card}`}>
+                            {showConeNotes ? '▴' : '▾'}
+                          </span>
+                        </div>
                       </button>
 
                       {showConeNotes && (
@@ -10461,7 +11443,7 @@ export default function App() {
                                   type="button"
                                   onClick={() => toggleQuickNoteTag(chip)}
                                   className={`px-2.5 py-1.5 rounded-lg border font-black text-[11px] active:scale-95 ${
-                                    selected ? 'bg-[#FF5500] text-white border-white' : ui.card
+                                    selected ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                                   }`}
                                 >
                                   {chip}
@@ -10489,19 +11471,24 @@ export default function App() {
                       )}
                     </div>
 
-                    {/* ROW 5 : COLLAPSED COMPACT CALIBER SELECTOR */}
+                    {/* ROW 4 : UNIFORM ACCORDION 3 — CALIBER */}
                     <div className={`rounded-2xl border ${ui.cardAlt}`}>
                       <button
                         type="button"
                         onClick={() => setShowConeCaliber((v) => !v)}
-                        className="w-full px-3 py-2.5 flex items-center justify-between text-left"
+                        className="w-full min-h-[44px] px-3 py-2 flex items-center justify-between gap-2 text-left"
                       >
-                        <span className="text-[11px] font-black truncate">
-                          {isProxyShot ? '🔫 Calibre du tireur' : '🔫 Calibre'} : {draftCaliber || 'Non renseigné'}
+                        <span className="text-[11px] font-black shrink-0">
+                          {isProxyShot ? '🔫 Calibre du tireur' : '🔫 Calibre'}
                         </span>
-                        <span className="text-[11px] font-black text-[#FF5500] shrink-0">
-                          {showConeCaliber ? 'Réduire ▴' : 'Modifier ▾'}
-                        </span>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className={`text-[11px] font-bold truncate ${draftCaliber.trim() ? '${ui.textAccent}' : ui.muted}`}>
+                            {draftCaliber.trim() || 'Non renseigné'}
+                          </span>
+                          <span className={`w-6 h-6 rounded-lg border flex items-center justify-center text-[11px] font-black shrink-0 ${ui.card}`}>
+                            {showConeCaliber ? '▴' : '▾'}
+                          </span>
+                        </div>
                       </button>
 
                       {showConeCaliber && (
@@ -10515,7 +11502,7 @@ export default function App() {
                                   type="button"
                                   onClick={() => setDraftCaliber(cal)}
                                   className={`px-2.5 py-1.5 rounded-lg border font-black text-[11px] ${
-                                    active ? 'bg-[#FF5500] text-white border-white' : ui.card
+                                    active ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                                   }`}
                                 >
                                   {cal}
@@ -10620,7 +11607,7 @@ export default function App() {
             bloodDogShot.pistePolluee === true ||
             (typeof bloodDogShot.pistePolluee === 'string' && !bloodDogShot.pistePolluee.toLowerCase().startsWith('non'));
           const smsSummary = [
-            `FICHE RECHERCHE AU SANG (${BLOOD_ORG_LABEL}) - TAYAUT!`,
+            `FICHE RECHERCHE AU SANG (${BLOOD_ORG_LABEL}) - Halaou`,
             `Chasse : ${sessionInfo.name}${territoryName ? ` (${territoryName})` : ''}`,
             `Date/Heure tir : ${bloodDogShot.shotDate || "Aujourd'hui"} à ${bloodDogShot.timestamp} (${bloodDogShot.coolingElapsed || 'récent'})`,
             `Tireur : Poste #${bloodDogShot.postNumber} ${bloodDogShot.hunterName}${bloodDogShot.hunterPhone ? ` (${bloodDogShot.hunterPhone})` : ''}`,
@@ -10675,7 +11662,7 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-2">
                     <div className={`p-2.5 rounded-2xl border ${ui.cardAlt}`}>
                       <div className={`text-[11px] font-bold ${ui.muted}`}>Tir &amp; Refroidissement</div>
-                      <div className="text-xs font-black text-[#FF5500] mt-0.5">
+                      <div className={`text-xs font-black ${ui.textAccent} mt-0.5`}>
                         {bloodDogShot.timestamp} • {bloodDogShot.coolingElapsed || 'Récent'}
                       </div>
                       <div className={`text-[11px] ${ui.muted}`}>{bloodDogShot.shotDate || "Aujourd'hui"}</div>
@@ -10736,7 +11723,7 @@ export default function App() {
 
                   {/* UNUCR FIELD QUALIFICATION CHIPS + LIVE CALIBER EDIT */}
                   <div className={`p-2.5 rounded-2xl border space-y-2 ${ui.cardAlt}`}>
-                    <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                       Éléments pour le conducteur {BLOOD_ORG_LABEL}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -10750,7 +11737,7 @@ export default function App() {
                             )
                           }
                           className={`px-2.5 py-1 rounded-lg border font-black text-[11px] ${
-                            bloodDogShot.estimatedWeightClass === wt ? 'bg-[#FF5500] text-white border-white' : ui.card
+                            bloodDogShot.estimatedWeightClass === wt ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                           }`}
                         >
                           {wt}
@@ -10786,7 +11773,7 @@ export default function App() {
                                 )
                               }
                               className={`px-2 py-1 rounded-lg border font-black text-[11px] shrink-0 ${
-                                active ? 'bg-[#FF5500] text-white border-white' : ui.card
+                                active ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.card
                               }`}
                             >
                               {cal}
@@ -10819,43 +11806,49 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* ANSCHUSS PROTECTION & SEARCH CLOSURE */}
+                  {/* ANSCHUSS PROTECTION & SEARCH CLOSURE (CHEF ONLY PER RLS / ADR-021) */}
                   <div className={`p-2.5 rounded-2xl border space-y-2 text-[11px] font-bold ${ui.badgeRed}`}>
                     <div>⛔ ZONE GELÉE {BLOOD_ORG_LABEL} — Ne pas piétiner ni lâcher les chiens autour du point d&apos;impact.</div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShots((prev) =>
-                            prev.map((s) =>
-                              s.id === bloodDogShot.id
-                                ? { ...s, currentStatus: 'RECUPERE', unucrResult: 'RETROUVE' }
-                                : s
-                            )
-                          );
-                          showToast('✓ Recherche terminée : gibier retrouvé et comptabilisé !');
-                        }}
-                        className="min-h-[40px] py-1.5 px-2 rounded-xl bg-emerald-700 text-white font-black text-[11px]"
-                      >
-                        ✓ Retrouvé
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShots((prev) =>
-                            prev.map((s) =>
-                              s.id === bloodDogShot.id
-                                ? { ...s, currentStatus: 'MANQUE', unucrResult: 'NEGATIF' }
-                                : s
-                            )
-                          );
-                          showToast('✕ Recherche clôturée négative (non retrouvé).');
-                        }}
-                        className="min-h-[40px] py-1.5 px-2 rounded-xl bg-stone-800 text-white font-black text-[11px] border border-white/30"
-                      >
-                        ✕ Recherche négative
-                      </button>
-                    </div>
+                    {isFullChef ? (
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShots((prev) =>
+                              prev.map((s) =>
+                                s.id === bloodDogShot.id
+                                  ? { ...s, currentStatus: 'RECUPERE', unucrResult: 'RETROUVE' }
+                                  : s
+                              )
+                            );
+                            showToast('✓ Recherche terminée : gibier retrouvé et comptabilisé !');
+                          }}
+                          className="min-h-[40px] py-1.5 px-2 rounded-xl bg-emerald-700 text-white font-black text-[11px]"
+                        >
+                          ✓ Retrouvé
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShots((prev) =>
+                              prev.map((s) =>
+                                s.id === bloodDogShot.id
+                                  ? { ...s, currentStatus: 'MANQUE', unucrResult: 'NEGATIF' }
+                                  : s
+                              )
+                            );
+                            showToast('✕ Recherche clôturée négative (non retrouvé).');
+                          }}
+                          className="min-h-[40px] py-1.5 px-2 rounded-xl bg-stone-800 text-white font-black text-[11px] border border-white/30"
+                        >
+                          ✕ Recherche négative
+                        </button>
+                      </div>
+                    ) : (
+                      <div className={`text-[11px] font-semibold ${ui.muted}`}>
+                        ℹ️ La clôture de la recherche (Retrouvé / Négative) est réservée au Chef de battue.
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -10921,7 +11914,7 @@ export default function App() {
             >
               <div className={`px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 ${ui.subHeaderBg}`}>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                  <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                     Document PDF du Chef ({huntRules.pdfPages} pages)
                   </div>
                   <h3 className="text-sm font-black truncate">📜 {huntRules.pdfName}</h3>
@@ -11001,7 +11994,7 @@ export default function App() {
               <div className={`px-4 pt-3 pb-2.5 border-b space-y-2.5 shrink-0 ${ui.subHeaderBg}`}>
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-black uppercase text-[#FF5500]">Partage Côte à Côte (Sans réseau)</div>
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>Partage Côte à Côte (Sans réseau)</div>
                     <h3 className="text-sm font-black">📡 Chasseurs proches &amp; QR Code</h3>
                   </div>
                   <button
@@ -11017,7 +12010,7 @@ export default function App() {
                   <button
                     onClick={() => setSyncModalTab('P2P')}
                     className={`min-h-[38px] py-1.5 rounded-lg font-black text-[11px] transition-all ${
-                      syncModalTab === 'P2P' ? 'bg-[#FF5500] text-white shadow' : ui.muted
+                      syncModalTab === 'P2P' ? 'bg-[#FF5500] text-[#0B120E] shadow' : ui.muted
                     }`}
                   >
                     📡 Chasseurs proches
@@ -11025,7 +12018,7 @@ export default function App() {
                   <button
                     onClick={() => setSyncModalTab('QR')}
                     className={`min-h-[38px] py-1.5 rounded-lg font-black text-[11px] transition-all ${
-                      syncModalTab === 'QR' ? 'bg-[#FF5500] text-white shadow' : ui.muted
+                      syncModalTab === 'QR' ? 'bg-[#FF5500] text-[#0B120E] shadow' : ui.muted
                     }`}
                   >
                     🏁 QR Code (Caméra)
@@ -11123,7 +12116,7 @@ export default function App() {
                   <div className={`p-3 rounded-2xl border space-y-2 ${ui.cardAlt}`}>
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                        <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                           📦 Copier les Cartes IGN (Côte à côte au rond)
                         </div>
                         <div className={`text-[11px] leading-snug ${ui.muted}`}>
@@ -11142,21 +12135,21 @@ export default function App() {
                     </div>
                     <div className={`px-2.5 py-1.5 rounded-xl border flex items-center justify-between gap-2 text-[11px] ${ui.card}`}>
                       <span className="truncate font-bold">
-                        🔗 <span className="text-[#FF5500] font-mono">https://tayaut.app/j/{sessionInfo.pin}</span>
+                        🔗 <span className={`${ui.textAccent} font-mono`}>https://halaou.app/j/{sessionInfo.pin}</span>
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
                           onClick={() =>
-                            showToast(`💬 Invitation WhatsApp / SMS prête (https://tayaut.app/j/${sessionInfo.pin}) !`)
+                            showToast(`💬 Invitation WhatsApp / SMS prête (https://halaou.app/j/${sessionInfo.pin}) !`)
                           }
-                          className="px-2.5 py-1 rounded-lg bg-[#FF5500] text-white font-black text-[11px]"
+                          className="px-2.5 py-1 rounded-lg bg-[#FF5500] text-[#0B120E] font-black text-[11px]"
                         >
                           💬 WhatsApp
                         </button>
                         <button
                           type="button"
-                          onClick={() => showToast(`📋 Lien d’invitation https://tayaut.app/j/${sessionInfo.pin} copié !`)}
+                          onClick={() => showToast(`📋 Lien d’invitation https://halaou.app/j/${sessionInfo.pin} copié !`)}
                           className="px-2.5 py-1 rounded-lg bg-[#1F5E3B] text-white font-black text-[11px]"
                         >
                           Copier
@@ -11186,7 +12179,7 @@ export default function App() {
                         </div>
                         <button
                           onClick={() => startIgnDownload('P2P_TRANSFERRING', peer.name)}
-                          className="px-3 min-h-[40px] rounded-xl bg-[#FF5500] text-white font-black text-[11px] shrink-0 active:scale-95"
+                          className="px-3 min-h-[40px] rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-[11px] shrink-0 active:scale-95"
                         >
                           {mapsDownloaded ? 'Mettre à jour' : 'Copier cartes'}
                         </button>
@@ -11250,7 +12243,7 @@ export default function App() {
                         type="button"
                         onClick={() => setQrDisplayRoleMode('HUNTER_SUMMARY')}
                         className={`min-h-[38px] py-1.5 rounded-lg font-black text-[11px] ${
-                          qrDisplayRoleMode === 'HUNTER_SUMMARY' ? 'bg-[#FF5500] text-white' : ui.muted
+                          qrDisplayRoleMode === 'HUNTER_SUMMARY' ? 'bg-[#FF5500] text-[#0B120E]' : ui.muted
                         }`}
                       >
                         📱 Mon QR Chasseur
@@ -11356,7 +12349,7 @@ export default function App() {
               {/* TOP BAR */}
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#FF5500] text-white">
+                  <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#FF5500] text-[#0B120E]">
                     Scan rafale • {qrScannedHunters.length} / {occupiedPosts.length} récolté{qrScannedHunters.length > 1 ? 's' : ''}
                   </span>
                   <h3 className="text-sm font-black mt-1">📷 Scanner les QR Chasseurs</h3>
@@ -11495,7 +12488,7 @@ export default function App() {
                 <div className="p-4 space-y-3 overflow-y-auto">
                   {savedEnceintes.length > 0 && (
                     <div className="space-y-1.5">
-                      <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                      <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                         ♻️ Charger une enceinte enregistrée (optionnel)
                       </div>
                       <div className="flex gap-1.5 overflow-x-auto pb-0.5">
@@ -11617,7 +12610,7 @@ export default function App() {
                 : null,
               '',
               '—',
-              'Partagé avec TAYAUT! — tayaut.app',
+              'Partagé avec Halaou — halaou.app',
             ].filter((x) => x !== null);
             return lines.join('\n');
           };
@@ -11635,7 +12628,7 @@ export default function App() {
               >
                 <div className={`px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 ${ui.subHeaderBg}`}>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-black uppercase text-[#FF5500]">Registre &amp; Clôture</div>
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>Registre &amp; Clôture</div>
                     <h3 className="text-sm font-black truncate">📊 Bilan • {sessionInfo.name}</h3>
                   </div>
                   <button
@@ -11656,7 +12649,7 @@ export default function App() {
 
                   {/* BLOC 1 : IDENTITÉ & TERRITOIRE */}
                   <div className={`p-3 rounded-2xl border space-y-1 ${ui.cardAlt}`}>
-                    <div className="text-[11px] font-black uppercase text-[#FF5500]">1. Identité de la journée</div>
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>1. Identité de la journée</div>
                     <div className="font-black text-xs">{sessionInfo.name}</div>
                     <div className={`text-[11px] font-semibold ${ui.muted}`}>
                       {territoryName || 'Territoire non renseigné'} • Chef : {sessionInfo.hunterName} • {traquesHistory.length} battue(s)
@@ -11666,7 +12659,7 @@ export default function App() {
                   {/* BLOC 2 : TABLEAU PAR ESPÈCE & BRACELETS */}
                   <div className={`p-3 rounded-2xl border space-y-1.5 ${ui.cardAlt}`}>
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-black uppercase text-[#FF5500]">2. Plan de chasse &amp; Munitions</span>
+                      <span className={`text-[11px] font-black uppercase ${ui.textAccent}`}>2. Plan de chasse &amp; Munitions</span>
                       <span className="text-[11px] font-black">
                         🦌 {harvestTally.totalHarvested} prélevé(s) • 💥 {harvestTally.totalBulletsFired} balle(s)
                       </span>
@@ -11686,7 +12679,7 @@ export default function App() {
 
                   {/* BLOC 3 : DÉTAIL DES TIRS (STATUTS EN FRANÇAIS) */}
                   <div className="space-y-1.5">
-                    <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                       3. Journal des tirs ({allActiveShots.length})
                     </div>
                     {allActiveShots.length === 0 ? (
@@ -11751,7 +12744,7 @@ export default function App() {
                         if (navigator.clipboard && navigator.clipboard.writeText) {
                           navigator.clipboard.writeText(summary).catch(() => {});
                         }
-                        showToast('💬 Résumé équipe (WhatsApp / SMS) copié avec pied de page tayaut.app !');
+                        showToast('💬 Résumé équipe (WhatsApp / SMS) copié avec pied de page halaou.app !');
                       }}
                       className={`min-h-[44px] py-2 px-2 rounded-full border font-black text-[11px] ${ui.cardAlt}`}
                     >
@@ -11827,7 +12820,7 @@ export default function App() {
               >
                 <div className={`px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 ${ui.subHeaderBg}`}>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                       {editingShot ? 'Modifier le spécimen prélevé' : 'Attribution Prélèvement & Bracelet'}
                     </div>
                     <h3 className="text-sm font-black truncate">
@@ -11853,7 +12846,7 @@ export default function App() {
 
                   {/* OPTIONAL BRACELET TAG INPUT + STRICT UNIQUENESS CHECK */}
                   <div className={`p-3 rounded-2xl border space-y-1.5 ${ui.cardAlt}`}>
-                    <label className="text-[11px] font-black uppercase text-[#FF5500] block">
+                    <label className={`text-[11px] font-black uppercase ${ui.textAccent} block`}>
                       🏷️ Numéro de bracelet ({quotaRow && !quotaRow.unlimited ? 'recommandé registre' : 'optionnel'})
                     </label>
                     <input
@@ -11982,7 +12975,7 @@ export default function App() {
                       {/* 1B. RECLASSIFY PENDING SHOT FROM ANOTHER SPECIES */}
                       {otherPendingShots.length > 0 && (
                         <div className={`p-3 rounded-2xl border space-y-2 ${ui.cardAlt}`}>
-                          <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                          <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                             Autres tirs en attente (reclasser en {sp.label})
                           </div>
                           <div className="space-y-1.5">
@@ -12013,7 +13006,7 @@ export default function App() {
                                     setChefHarvestModal(null);
                                     showToast(`✓ Tir Poste #${ps.postNumber} reclassé en ${sp.label} & validé prélevé !`);
                                   }}
-                                  className="px-2.5 min-h-[36px] rounded-xl bg-[#FF5500] text-white font-black text-[11px] shrink-0 disabled:opacity-40"
+                                  className="px-2.5 min-h-[36px] rounded-xl bg-[#FF5500] text-[#0B120E] font-black text-[11px] shrink-0 disabled:opacity-40"
                                 >
                                   Reclasser ✓
                                 </button>
@@ -12025,7 +13018,7 @@ export default function App() {
 
                       {/* 2. DECLARE NEW RADIO / NO-PHONE HARVEST OR DOUBLÉ */}
                       <div className={`p-3 rounded-2xl border space-y-2.5 ${ui.cardAlt}`}>
-                        <div className="text-[11px] font-black uppercase text-[#FF5500]">
+                        <div className={`text-[11px] font-black uppercase ${ui.textAccent}`}>
                           2. Nouveau prélèvement (Radio / Sans téléphone / Doublé)
                         </div>
                         <select
@@ -12069,7 +13062,7 @@ export default function App() {
                                   bulletsCount: Math.min(20, (Number(prev.bulletsCount) || 1) + 1),
                                 }))
                               }
-                              className="w-9 h-9 rounded-xl bg-[#FF5500] text-white font-black"
+                              className="w-9 h-9 rounded-xl bg-[#FF5500] text-[#0B120E] font-black"
                             >
                               +
                             </button>
@@ -12184,7 +13177,7 @@ export default function App() {
               </div>
               <div className="p-4 space-y-3 overflow-y-auto text-xs">
                 <div>
-                  <div className="text-[11px] font-black uppercase text-[#FF5500] mb-1.5">Fond de carte</div>
+                  <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Fond de carte</div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -12208,7 +13201,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-black uppercase text-[#FF5500] mb-1.5">Surcouches terrain</div>
+                  <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Surcouches terrain</div>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -12232,7 +13225,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-black uppercase text-[#FF5500] mb-1.5">Tirs visibles</div>
+                  <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Tirs visibles</div>
                   <div className="grid grid-cols-3 gap-1.5">
                     {[
                       { id: 'AUTO', label: '👁️ Auto' },
@@ -12244,7 +13237,7 @@ export default function App() {
                         type="button"
                         onClick={() => setMapShotDensityMode(opt.id)}
                         className={`min-h-[42px] py-2 rounded-xl border font-black text-[11px] ${
-                          mapShotDensityMode === opt.id ? 'bg-[#FF5500] text-white border-white' : ui.cardAlt
+                          mapShotDensityMode === opt.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
                         }`}
                       >
                         {opt.label}
@@ -12254,7 +13247,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-black uppercase text-[#FF5500] mb-1.5">Angles de sécurité 30°</div>
+                  <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Angles de sécurité 30°</div>
                   <div className="grid grid-cols-3 gap-1.5">
                     {[
                       { id: 'MY_POST', label: 'Mon poste' },
@@ -12276,7 +13269,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-black uppercase text-[#FF5500] mb-1.5">Niveau de zoom rapide</div>
+                  <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Niveau de zoom rapide</div>
                   <div className="grid grid-cols-4 gap-1.5">
                     {[
                       { val: 0.55, label: 'Massif' },
@@ -12299,18 +13292,30 @@ export default function App() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMapZoom(1.0);
-                    setMapPan({ x: 0, y: 0 });
-                    setLayersSheetOpen(false);
-                    showToast('🎯 Carte recentrée sur l’enceinte.');
-                  }}
-                  className={`w-full min-h-[46px] py-2.5 text-xs ${ui.secondaryGreenBtn}`}
-                >
-                  🎯 Recentrer sur l&apos;enceinte
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLayersSheetOpen(false);
+                      openAddPinModal(null);
+                    }}
+                    className={`min-h-[46px] py-2.5 text-xs ${ui.primaryBtn}`}
+                  >
+                    📍 + Repère terrain
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMapZoom(1.0);
+                      setMapPan({ x: 0, y: 0 });
+                      setLayersSheetOpen(false);
+                      showToast('🎯 Carte recentrée sur l’enceinte.');
+                    }}
+                    className={`min-h-[46px] py-2.5 text-xs ${ui.secondaryGreenBtn}`}
+                  >
+                    🎯 Recentrer enceinte
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -12422,7 +13427,7 @@ export default function App() {
               <div className="p-4 space-y-2 text-xs">
                 {HORN_SIGNALS_MEMO.map((sig) => (
                   <div key={sig.id} className={`p-3 rounded-2xl border space-y-0.5 ${ui.cardAlt}`}>
-                    <div className="font-black text-[#FF5500] text-xs">📯 {sig.calls}</div>
+                    <div className={`font-black ${ui.textAccent} text-xs`}>📯 {sig.calls}</div>
                     <div className="font-bold text-[11px] leading-snug">{sig.meaning}</div>
                   </div>
                 ))}
@@ -12467,13 +13472,325 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setPocketLockEnabled(false)}
-                className="w-full min-h-[52px] py-3 rounded-full bg-[#FF5500] text-white font-black text-xs border-2 border-white shadow-lg"
+                className="w-full min-h-[52px] py-3 rounded-full bg-[#FF5500] text-[#0B120E] font-black text-xs border-2 border-white shadow-lg"
               >
                 🔓 DÉVERROUILLER L&apos;ÉCRAN
               </button>
             </div>
           </div>
         )}
+
+        {/* ===================================================================
+            NEW MODAL 3B : CAMERA ANGLE CHECKER (VOISINS 30° & DANGERS <= 300M)
+        =================================================================== */}
+        {angleCheckCameraOpen && (() => {
+          const checkSectors30 = computePostSafety30Sectors(myPostObj, posts, enceintePoints);
+          const checkDangerSectors = computePostDangerSectors(myPostObj, visiblePois, 300);
+          const angleRedCheck =
+            magnetometerState === 'NOMINAL'
+              ? isAzimuthInsideRed30(angleCheckAzimuth, checkSectors30, shootingDirectionRule, checkDangerSectors)
+              : { inRed: false, kind: null, reason: '' };
+          const isAlertRed = magnetometerState === 'ANOMALY' || angleRedCheck.inRed;
+          const isPhaseFinished = traquePhase === 'FIN_RELEVE' || traquePhase === 'CLOTUREE';
+
+          return (
+            <div
+              onClick={() => setAngleCheckCameraOpen(false)}
+              className="absolute inset-0 z-[55] bg-black/80 backdrop-blur-sm p-3 flex items-center justify-center"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className={`w-full rounded-3xl border-2 shadow-2xl overflow-hidden flex flex-col ${
+                  isAlertRed ? 'border-red-500' : 'border-[#FF5500]'
+                } ${isDark ? 'bg-[#101B15] text-[#F4F7F4]' : 'bg-[#FAFBF8] text-[#111C15]'}`}
+              >
+                <div className="px-4 py-3 bg-[#1F5E3B] text-white flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-black truncate">📷 Repérer mes angles — Poste #{sessionInfo.postNumber}</h3>
+                    <div className="text-[11px] font-bold opacity-90">
+                      🔒 À l&apos;installation uniquement — Arme déchargée
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setAngleCheckCameraOpen(false)}
+                    className="w-9 h-9 rounded-full bg-black/30 border border-white/40 flex items-center justify-center font-black text-sm shrink-0"
+                    aria-label="Fermer le repérage caméra"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-black">
+                    <span className={`px-2 py-0.5 rounded-full ${isPhaseFinished ? ui.badgeRed : isGenuinelyOpen ? ui.badgeGreen : ui.badgeAmber}`}>
+                      {isPhaseFinished ? '🛑 Fin de tir' : isGenuinelyOpen ? '⬇ Secteur tir ouvert' : '🔒 Tir encore fermé'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={cycleMagnetometerState}
+                      className={`px-2 py-0.5 rounded-full border ${
+                        magnetometerState === 'ANOMALY'
+                          ? 'bg-red-600 text-white border-white'
+                          : magnetometerState === 'UNAVAILABLE'
+                          ? ui.badgeAmber
+                          : ui.cardAlt
+                      }`}
+                    >
+                      {magnetometerState === 'ANOMALY' ? '🧲 Métal détecté' : magnetometerState === 'UNAVAILABLE' ? '📵 Sans boussole' : '🧭 Boussole fiable'}
+                    </button>
+                  </div>
+
+                  <div
+                    onMouseDown={(e) => {
+                      angleCheckDragRef.current = { x: e.clientX, startAz: angleCheckAzimuth };
+                    }}
+                    onMouseMove={(e) => {
+                      if (!angleCheckDragRef.current) return;
+                      const deltaDeg = Math.round((e.clientX - angleCheckDragRef.current.x) * 0.65);
+                      setAngleCheckAzimuth(((angleCheckDragRef.current.startAz + deltaDeg) % 360 + 360) % 360);
+                    }}
+                    onMouseUp={() => {
+                      angleCheckDragRef.current = null;
+                    }}
+                    className={`relative h-48 rounded-2xl overflow-hidden border-2 cursor-ew-resize select-none ${
+                      isAlertRed ? 'border-red-500 bg-[#2A0909]' : 'border-emerald-500 bg-[#101D15]'
+                    }`}
+                  >
+                    <svg viewBox="0 0 400 220" className="w-full h-full">
+                      <rect width="400" height="220" fill={isAlertRed ? '#2D0909' : '#132219'} />
+                      <polygon points="0,120 400,120 400,220 0,220" fill={isAlertRed ? '#450A0A' : '#1C2C21'} />
+                      <circle cx="200" cy="110" r="34" stroke={isAlertRed ? '#EF4444' : '#10B981'} strokeWidth="3" fill="none" />
+                      <circle cx="200" cy="110" r="5" fill={isAlertRed ? '#EF4444' : '#10B981'} />
+                    </svg>
+
+                    <div className="absolute top-2 left-2 right-2 flex items-center justify-between gap-2">
+                      <span className={`px-2.5 py-1 rounded-xl font-mono font-black text-xs border ${isAlertRed ? 'bg-red-700 text-white border-white' : 'bg-black/80 text-white border-white/25'}`}>
+                        🧭 {angleCheckAzimuth}° ({getCardinal(angleCheckAzimuth)})
+                      </span>
+                      <span className="px-2 py-1 rounded-xl bg-black/75 text-white text-[10px] font-bold">
+                        ↔ Glisser pour viser
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-2 left-2 right-2">
+                      {magnetometerState === 'ANOMALY' ? (
+                        <div className="bg-red-600 text-white border-2 border-white p-2 rounded-xl text-[11px] font-black text-center">
+                          ⚠️ Perturbation métallique (canon / veste) : éloignez le téléphone pour repérer l&apos;angle.
+                        </div>
+                      ) : angleRedCheck.inRed ? (
+                        <div className="bg-red-600 text-white border-2 border-white p-2 rounded-xl text-[11px] font-black text-center">
+                          {angleRedCheck.reason}
+                        </div>
+                      ) : (
+                        <div className={`p-2 rounded-xl border text-[11px] font-black text-center ${
+                          isGenuinelyOpen
+                            ? 'bg-emerald-950/90 text-emerald-200 border-emerald-400'
+                            : 'bg-amber-950/90 text-amber-200 border-amber-400'
+                        }`}>
+                          {isGenuinelyOpen
+                            ? '🟢 Hors angles 30° & dangers — vérifiez le tir fichant sur le terrain.'
+                            : '🔒 Futur secteur dégagé — attendez le coup long de corne pour charger.'}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* QUICK DIRECTION PRESETS FOR INSTANT VERIFICATION */}
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setAngleCheckAzimuth(checkSectors30.ccwLineAz)}
+                      className={`px-2 py-1 rounded-lg border font-black text-[10px] ${ui.badgeRed}`}
+                    >
+                      ⬅️ Voisin G
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAngleCheckAzimuth((checkSectors30.outwardAz + 180) % 360)}
+                      className={`px-2 py-1 rounded-lg border font-black text-[10px] ${ui.badgeRed}`}
+                    >
+                      🌲 Traque
+                    </button>
+                    {checkDangerSectors[0] && (
+                      <button
+                        type="button"
+                        onClick={() => setAngleCheckAzimuth(checkDangerSectors[0].bearing)}
+                        className={`px-2 py-1 rounded-lg border font-black text-[10px] ${ui.badgeRed}`}
+                      >
+                        ⚠️ {checkDangerSectors[0].label}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setAngleCheckAzimuth(checkSectors30.outwardAz)}
+                      className={`px-2 py-1 rounded-lg border font-black text-[10px] ${ui.badgeGreen}`}
+                    >
+                      ⬇ Secteur
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAngleCheckAzimuth(checkSectors30.cwLineAz)}
+                      className={`px-2 py-1 rounded-lg border font-black text-[10px] ${ui.badgeRed}`}
+                    >
+                      ➡️ Voisin D
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* ===================================================================
+            NEW MODAL 3C : ADD PERSONAL OR SHARED MAP PIN (VALIDATED BY CHEF / CHEF DE LIGNE)
+        =================================================================== */}
+        {addPinModalOpen && (() => {
+          const activeCat = POI_CATEGORIES.find((c) => c.id === newPinCategory) || POI_CATEGORIES[0];
+          const canPublishImmediately = isFullChef || simRole === 'CHEF_LIGNE';
+          return (
+            <div
+              onClick={() => setAddPinModalOpen(false)}
+              className="absolute inset-0 z-[55] bg-black/75 backdrop-blur-sm p-3 flex items-end sm:items-center justify-center"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className={`w-full max-h-[88%] rounded-3xl border-2 border-[#FF5500] shadow-2xl overflow-hidden flex flex-col ${
+                  isDark ? 'bg-[#101B15] text-[#F4F7F4]' : 'bg-[#FAFBF8] text-[#111C15]'
+                }`}
+              >
+                <div className={`px-4 py-3 border-b flex items-center justify-between ${ui.subHeaderBg}`}>
+                  <h3 className="text-sm font-black">📍 Ajouter un repère carte</h3>
+                  <button
+                    type="button"
+                    onClick={() => setAddPinModalOpen(false)}
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center font-black text-sm ${ui.cardAlt}`}
+                    aria-label="Fermer"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="p-3.5 space-y-3 overflow-y-auto text-xs">
+                  {/* SCOPE : PERSONAL VS SHARED */}
+                  <div>
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Visibilité du repère</div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setNewPinScope('PERSONAL')}
+                        className={`p-2 rounded-2xl border-2 text-left ${
+                          newPinScope === 'PERSONAL' ? 'bg-sky-700 text-white border-white' : ui.cardAlt
+                        }`}
+                      >
+                        <div className="text-xs font-black">🔒 Personnel</div>
+                        <div className="text-[10px] opacity-90">Visible par moi seul (local)</div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setNewPinScope('SHARED')}
+                        className={`p-2 rounded-2xl border-2 text-left ${
+                          newPinScope === 'SHARED' ? 'bg-[#1F5E3B] text-white border-white' : ui.cardAlt
+                        }`}
+                      >
+                        <div className="text-xs font-black">👥 Partagé battue</div>
+                        <div className="text-[10px] opacity-90">
+                          {canPublishImmediately ? 'Publié immédiatement' : 'Validé par Chef / Chef ligne'}
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* LOCATION MODE */}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setNewPinCoordsMode('MAP_POINT')}
+                      className={`min-h-[38px] py-1.5 px-2 rounded-xl border font-black text-[11px] ${
+                        newPinCoordsMode === 'MAP_POINT' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
+                      }`}
+                    >
+                      📍 Point carte
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewPinCoordsMode('MY_GPS')}
+                      className={`min-h-[38px] py-1.5 px-2 rounded-xl border font-black text-[11px] ${
+                        newPinCoordsMode === 'MY_GPS' ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
+                      }`}
+                    >
+                      🎯 Ma position GPS
+                    </button>
+                  </div>
+
+                  {/* CATEGORY GRID */}
+                  <div>
+                    <div className={`text-[11px] font-black uppercase ${ui.textAccent} mb-1.5`}>Type de repère</div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {POI_CATEGORIES.map((cat) => (
+                        <button
+                          key={`add-poi-${cat.id}`}
+                          type="button"
+                          onClick={() => setNewPinCategory(cat.id)}
+                          className={`px-2.5 py-2 rounded-xl border font-black text-[11px] text-left flex items-center gap-1.5 ${
+                            newPinCategory === cat.id ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
+                          }`}
+                        >
+                          <span>{cat.icon}</span>
+                          <span className="truncate">{cat.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* QUICK SUGGESTIONS + LABEL */}
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap gap-1">
+                      {(activeCat.suggestions || []).map((sug) => (
+                        <button
+                          key={sug}
+                          type="button"
+                          onClick={() => setNewPinLabel(sug)}
+                          className={`px-2 py-1 rounded-lg border text-[10px] font-black ${
+                            newPinLabel === sug ? 'bg-[#FF5500] text-[#0B120E] border-white' : ui.cardAlt
+                          }`}
+                        >
+                          {sug}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      type="text"
+                      value={newPinLabel}
+                      onChange={(e) => setNewPinLabel(e.target.value)}
+                      placeholder={`Nom du repère (ex : ${activeCat.suggestions?.[0] || activeCat.label})`}
+                      className={`w-full px-3 py-2 rounded-xl border text-xs font-bold ${ui.cardAlt}`}
+                    />
+                    <input
+                      type="text"
+                      value={newPinNotes}
+                      onChange={(e) => setNewPinNotes(e.target.value)}
+                      placeholder="Précision utile (optionnel)"
+                      className={`w-full px-3 py-2 rounded-xl border text-xs font-bold ${ui.cardAlt}`}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={submitNewMapPin}
+                    className={`w-full min-h-[46px] py-2.5 text-xs ${ui.primaryBtn}`}
+                  >
+                    {newPinScope === 'PERSONAL'
+                      ? '🔒 Enregistrer repère personnel'
+                      : canPublishImmediately
+                      ? '✓ Publier repère partagé'
+                      : '⏳ Proposer au Chef / Chef de ligne'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* ===================================================================
             NEW MODAL 4 : GLOBAL REUSABLE CONFIRMATION DIALOG (SUPPORTS DETAIL LIST & SECONDARY ACTION)
@@ -12523,7 +13840,7 @@ export default function App() {
                         setConfirmDialog(null);
                         if (secFn) secFn();
                       }}
-                      className="w-full min-h-[44px] py-2 px-3 rounded-full font-black text-xs text-white bg-[#FF5500] hover:bg-[#FF6214]"
+                      className="w-full min-h-[44px] py-2 px-3 rounded-full font-black text-xs text-[#0B120E] bg-[#FF5500] hover:bg-[#FF6214]"
                     >
                       {confirmDialog.secondaryLabel}
                     </button>
